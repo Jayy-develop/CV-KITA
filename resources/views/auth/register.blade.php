@@ -7,28 +7,31 @@
 @section('hide_footer', true)
 
 @section('content')
-<div x-data="{ showPass: false, submitting: false }" class="grid min-h-screen bg-[#F8FAFC] lg:grid-cols-12">
-    {{-- Left Form --}}
-    <div class="relative flex flex-col justify-between bg-white px-6 py-7 sm:px-10 lg:col-span-5 lg:px-14 xl:px-16">
-        <div class="flex items-center justify-between">
-            <a href="{{ route('home') }}" class="group inline-flex items-center transition hover:opacity-90">
-                <x-brand-logo size="md" />
-            </a>
-            <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900">
-                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-                Beranda
-            </a>
-        </div>
+<div x-data="{ showPass: false, submitting: false }" class="hero-aura relative flex min-h-screen flex-col justify-between overflow-x-hidden px-4 py-6 sm:px-6">
+    <div class="pointer-events-none absolute inset-0 opacity-45" style="background-image: radial-gradient(rgba(37, 99, 235, 0.14) 1px, transparent 1px); background-size: 28px 28px;"></div>
 
-        <div class="mx-auto w-full max-w-[390px] py-6">
-            <div class="inline-flex items-center gap-2 rounded-full border border-emerald-200/80 bg-emerald-50/80 px-3.5 py-1 text-xs font-bold text-emerald-700">
-                <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-                Gratis Selamanya
+    {{-- Minimal Top Header --}}
+    <header class="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between">
+        <a href="{{ route('home') }}" class="inline-flex items-center transition hover:opacity-90">
+            <x-brand-logo size="md" />
+        </a>
+        <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/85 px-4 py-1.5 text-xs font-semibold text-slate-600 shadow-2xs backdrop-blur-xs transition hover:border-slate-300 hover:bg-white hover:text-slate-900">
+            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            Beranda
+        </a>
+    </header>
+
+    {{-- Centered Register Card --}}
+    <main class="relative z-10 flex flex-1 flex-col items-center justify-center py-8">
+        <div class="w-full max-w-[430px] rounded-3xl border border-slate-200/80 bg-white/95 p-7 shadow-[0_24px_70px_-20px_rgba(15,23,42,0.14)] backdrop-blur-sm sm:p-9">
+            <div class="text-center">
+                <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[28px]">
+                    Buat Akun <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Gratis</span>
+                </h1>
+                <p class="mt-1.5 text-sm text-slate-500">
+                    Simpan semua CV kamu agar mudah diedit ulang kapan saja.
+                </p>
             </div>
-            <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-[34px] sm:leading-[1.15]">
-                Buat Akun <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Baru</span>
-            </h1>
-            <p class="mt-2 text-sm text-slate-500">Simpan semua CV kamu agar mudah diedit ulang kapan saja.</p>
 
             @if ($errors->any())
                 <div class="mt-5 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-700">
@@ -40,7 +43,35 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('register.submit') }}" @submit="submitting = true" class="mt-6 space-y-3.5">
+            {{-- Google Sign-Up Button --}}
+            <div class="mt-6">
+                <a
+                    href="{{ route('auth.google') }}"
+                    class="flex w-full items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 shadow-2xs transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50 hover:shadow-sm"
+                >
+                    <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                        <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                    </svg>
+                    <span>Daftar dengan Google</span>
+                </a>
+                @unless ($googleEnabled)
+                    <p class="mt-2 text-center text-[11px] font-medium text-slate-400">
+                        Segera aktif — sementara bisa daftar cepat pakai email di bawah.
+                    </p>
+                @endunless
+            </div>
+
+            {{-- Divider --}}
+            <div class="my-5 flex items-center gap-3">
+                <div class="h-px flex-1 bg-slate-200/80"></div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">atau dengan email</span>
+                <div class="h-px flex-1 bg-slate-200/80"></div>
+            </div>
+
+            <form method="POST" action="{{ route('register.submit') }}" @submit="submitting = true" class="space-y-3.5">
                 @csrf
                 <div>
                     <label for="name" class="mb-1.5 block text-xs font-bold text-slate-700">Nama Lengkap</label>
@@ -102,65 +133,13 @@
             </p>
         </div>
 
-        <div class="border-t border-slate-100 pt-4 text-[11px] font-medium text-slate-400">
+        <p class="mt-5 text-center text-xs font-medium text-slate-500">
             CV yang baru saja kamu buat otomatis tersimpan ke akun barumu.
-        </div>
-    </div>
+        </p>
+    </main>
 
-    {{-- Right Showcase --}}
-    <div class="midnight-stage relative hidden flex-col items-center justify-center overflow-hidden p-10 text-white lg:col-span-7 lg:flex xl:p-14">
-        <div class="auth-grid-overlay pointer-events-none absolute inset-0"></div>
-        <div class="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-indigo-500/25 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-teal-400/20 blur-3xl"></div>
-
-        <div class="relative z-10 w-full max-w-lg">
-            <div class="relative">
-                <div class="float-slow absolute -right-5 -top-7 z-20 flex items-center gap-2 rounded-2xl bg-white/95 px-3.5 py-2 text-slate-900 shadow-2xl ring-1 ring-white">
-                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100 text-xs font-extrabold text-emerald-700">✓</span>
-                    <div>
-                        <div class="text-[11px] font-extrabold leading-tight">PDF Tajam A4</div>
-                        <div class="text-[10px] text-slate-500">Tanpa watermark</div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-12 overflow-hidden rounded-3xl bg-white text-slate-900 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.55)] ring-1 ring-white/25">
-                    <div class="col-span-4 bg-gradient-to-b from-teal-700 to-teal-800 p-6 text-white">
-                        <div class="mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/20 text-base font-extrabold ring-1 ring-white/25">NL</div>
-                        <div class="text-base font-extrabold leading-tight">Nadia Larasati</div>
-                        <div class="mt-0.5 text-[10.5px] font-medium text-teal-100">Desainer Grafis</div>
-                        <div class="mt-5 border-t border-white/20 pt-3 text-[9.5px] text-teal-50/90 space-y-1">
-                            <div>nadia@email.id</div>
-                            <div>Bandung</div>
-                        </div>
-                        <div class="mt-4 flex flex-wrap gap-1.5">
-                            <span class="rounded-md bg-white/15 px-2 py-0.5 text-[9px] font-semibold">Canva</span>
-                            <span class="rounded-md bg-white/15 px-2 py-0.5 text-[9px] font-semibold">Photoshop</span>
-                            <span class="rounded-md bg-white/15 px-2 py-0.5 text-[9px] font-semibold">Katalog</span>
-                        </div>
-                    </div>
-                    <div class="col-span-8 p-7 text-[11px] leading-relaxed space-y-4">
-                        <div>
-                            <div class="border-b-2 border-teal-700 pb-0.5 text-[10px] font-extrabold uppercase tracking-wide text-teal-700">Ringkasan</div>
-                            <p class="mt-1.5 text-slate-600">Desainer kreatif 5+ tahun membuat materi promosi, katalog produk, dan konten media sosial yang menarik.</p>
-                        </div>
-                        <div>
-                            <div class="border-b-2 border-teal-700 pb-0.5 text-[10px] font-extrabold uppercase tracking-wide text-teal-700">Pengalaman</div>
-                            <div class="mt-1.5 font-bold text-slate-900">Desainer Grafis Senior</div>
-                            <div class="text-[10px] font-semibold text-teal-700">Ruang Karya Kreatif · 2023 – Sekarang</div>
-                            <ul class="mt-1.5 list-disc space-y-1 pl-4 text-slate-600">
-                                <li>Kampanye produk menaikkan interaksi audiens 34%.</li>
-                                <li>Menyusun panduan desain dan warna merek perusahaan.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-10 text-center">
-                <h2 class="text-xl font-extrabold tracking-tight text-white">Mulai gratis, selesai dalam 5 menit.</h2>
-                <p class="mt-1.5 text-xs text-slate-300">Ganti template, warna, atau bahasa Indonesia/Inggris kapan saja.</p>
-            </div>
-        </div>
-    </div>
+    <footer class="relative z-10 text-center text-[11px] font-medium text-slate-400">
+        &copy; {{ date('Y') }} CV Kita · Gratis & tanpa watermark
+    </footer>
 </div>
 @endsection

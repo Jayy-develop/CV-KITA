@@ -40,16 +40,27 @@ class ResumeController extends Controller
             $theme['accentColor'] = $color;
         }
 
+        $preset = (string) $request->query('preset', 'engineer');
+        $content = $blank
+            ? ResumeDefaultData::emptyContent()
+            : ResumeDefaultData::presetContent($preset);
+
+        $presetTitles = [
+            'designer' => 'CV Product Designer',
+            'freshgrad' => 'CV Junior Data Analyst',
+            'engineer' => 'CV Software Engineer',
+        ];
+
         $resume = Resume::create([
             'user_id' => $user?->id,
             'guest_token' => $user ? null : $guestToken,
-            'title' => $blank ? 'CV Baru Saya' : 'CV Profesional Baru',
+            'title' => $blank ? 'CV Baru Saya' : ($presetTitles[$preset] ?? 'CV Profesional Baru'),
             'slug' => Resume::generateUniqueSlug($user ? $user->name : 'cv-baru'),
             'template_slug' => $templateSlug,
             'language' => 'id',
             'theme_config' => $theme,
             'section_order' => ResumeDefaultData::defaultSectionOrder(),
-            'content' => $blank ? ResumeDefaultData::emptyContent() : ResumeDefaultData::sampleContent(),
+            'content' => $content,
             'is_public' => false,
         ]);
 

@@ -190,6 +190,137 @@ class ResumeDefaultData
         ];
     }
 
+    public static function presetContent(string $preset = 'engineer'): array
+    {
+        return match ($preset) {
+            'designer' => [
+                'personal' => [
+                    'fullName' => 'Nadia Larasati',
+                    'jobTitle' => 'Senior Product Designer (UI/UX)',
+                    'email' => 'nadia.larasati@design.id',
+                    'phone' => '+62 813-9988-7766',
+                    'location' => 'Bandung, Indonesia',
+                    'website' => 'nadialarasati.co',
+                    'linkedin' => 'linkedin.com/in/nadialarasati',
+                    'github' => 'dribbble.com/nadialarasati',
+                    'photoUrl' => '',
+                ],
+                'summary' => 'Product Designer berpengalaman 5+ tahun merancang sistem desain dan alur produk fintech & SaaS lintas web dan mobile. Fokus pada riset pengguna kuantitatif, prototyping cepat di Figma, serta peningkatan konversi onboarding yang terukur.',
+                'experiences' => [
+                    [
+                        'id' => 'exp-d1',
+                        'company' => 'SakuDigital Pay',
+                        'role' => 'Senior Product Designer',
+                        'location' => 'Jakarta (Remote)',
+                        'startDate' => 'Jan 2023',
+                        'endDate' => 'Sekarang',
+                        'isCurrent' => true,
+                        'highlights' => [
+                            'Mendesain ulang alur KYC & aktivasi dompet digital yang menaikkan tingkat penyelesaian onboarding sebesar 34%.',
+                            'Membangun Design System 120+ komponen Figma dengan token variabel yang memangkas waktu handoff ke engineer 45%.',
+                        ],
+                    ],
+                    [
+                        'id' => 'exp-d2',
+                        'company' => 'RuangKarya Studio',
+                        'role' => 'UI/UX Designer',
+                        'location' => 'Bandung',
+                        'startDate' => 'Aug 2020',
+                        'endDate' => 'Dec 2022',
+                        'isCurrent' => false,
+                        'highlights' => [
+                            'Memimpin riset usability testing terhadap 60+ responden untuk aplikasi edukasi dengan rating Play Store 4,8.',
+                        ],
+                    ],
+                ],
+                'educations' => [
+                    [
+                        'id' => 'edu-d1',
+                        'institution' => 'Institut Teknologi Bandung (ITB)',
+                        'degree' => 'Sarjana Desain (S.Ds.)',
+                        'field' => 'Desain Komunikasi Visual',
+                        'startDate' => '2016',
+                        'endDate' => '2020',
+                        'gpa' => '3.82 / 4.00',
+                        'notes' => 'Cum Laude · Ketua Divisi Riset Produk Digital.',
+                    ],
+                ],
+                'skills' => [
+                    ['id' => 'sk-d1', 'category' => 'Design & Research', 'items' => 'Figma, Design Systems, Usability Testing, Wireframing, Prototyping, UX Writing'],
+                    ['id' => 'sk-d2', 'category' => 'Collaboration & Web', 'items' => 'HTML/CSS, Tailwind CSS, Maze, Mixpanel, Jira, Agile Product Discovery'],
+                ],
+                'projects' => [
+                    ['id' => 'proj-d1', 'name' => 'Katalis UI Kit', 'role' => 'Creator', 'url' => 'katalis.design', 'date' => '2024', 'description' => 'Sistem desain open-source untuk produk SaaS Indonesia (4.200+ duplikasi di Figma Community).'],
+                ],
+                'certifications' => [
+                    ['id' => 'cert-d1', 'name' => 'Google UX Design Professional Certificate', 'issuer' => 'Coursera / Google', 'date' => '2023'],
+                ],
+                'languages' => [
+                    ['id' => 'lang-d1', 'name' => 'Bahasa Indonesia', 'level' => 'Penutur Asli'],
+                    ['id' => 'lang-d2', 'name' => 'Bahasa Inggris', 'level' => 'Fasih (TOEFL iBT 104)'],
+                ],
+                'customSections' => [],
+            ],
+            'freshgrad' => [
+                'personal' => [
+                    'fullName' => 'Bagas Mahendra',
+                    'jobTitle' => 'Junior Data Analyst · Fresh Graduate',
+                    'email' => 'bagas.mahendra@mail.id',
+                    'phone' => '+62 857-2233-4455',
+                    'location' => 'Yogyakarta, Indonesia',
+                    'website' => 'bagasdata.id',
+                    'linkedin' => 'linkedin.com/in/bagasmahendra',
+                    'github' => 'github.com/bagasmahendra',
+                    'photoUrl' => '',
+                ],
+                'summary' => 'Lulusan Statistika (IPK 3.86) dengan pengalaman magang analitik bisnis di e-commerce nasional. Terampil mengolah data besar menggunakan SQL, Python, dan Looker Studio untuk menyusun rekomendasi pertumbuhan penjualan dan retensi pelanggan.',
+                'experiences' => [
+                    [
+                        'id' => 'exp-f1',
+                        'company' => 'BelanjaNusa Commerce',
+                        'role' => 'Business Intelligence Intern',
+                        'location' => 'Jakarta (Hybrid)',
+                        'startDate' => 'Jul 2025',
+                        'endDate' => 'Dec 2025',
+                        'isCurrent' => false,
+                        'highlights' => [
+                            'Membangun dashboard otomatis pemantauan stok & promo harian di Looker Studio yang menghemat 8 jam kerja manual/minggu.',
+                            'Menganalisis 120.000+ baris transaksi cohort yang membantu tim CRM menaikkan repeat order sebesar 11%.',
+                        ],
+                    ],
+                ],
+                'educations' => [
+                    [
+                        'id' => 'edu-f1',
+                        'institution' => 'Universitas Gadjah Mada (UGM)',
+                        'degree' => 'Sarjana Sains (S.Si.)',
+                        'field' => 'Statistika',
+                        'startDate' => '2021',
+                        'endDate' => '2025',
+                        'gpa' => '3.86 / 4.00',
+                        'notes' => 'Juara 1 Kompetisi Data Science Nasional 2024 · Asisten Praktikum SQL & Python.',
+                    ],
+                ],
+                'skills' => [
+                    ['id' => 'sk-f1', 'category' => 'Data & Analytics', 'items' => 'SQL (BigQuery/PostgreSQL), Python (Pandas, Scikit-Learn), Excel, Looker Studio, Tableau'],
+                    ['id' => 'sk-f2', 'category' => 'Statistika & Bisnis', 'items' => 'A/B Testing, Cohort Analysis, Forecasting, Data Storytelling'],
+                ],
+                'projects' => [
+                    ['id' => 'proj-f1', 'name' => 'Prediksi Churn Pelanggan Telco', 'role' => 'Lead Analyst', 'url' => 'github.com/bagasmahendra/telco-churn', 'date' => '2025', 'description' => 'Model klasifikasi XGBoost dengan akurasi 89% dan dashboard simulasi retensi interaktif.'],
+                ],
+                'certifications' => [
+                    ['id' => 'cert-f1', 'name' => 'Google Data Analytics Certificate', 'issuer' => 'Google', 'date' => '2025'],
+                ],
+                'languages' => [
+                    ['id' => 'lang-f1', 'name' => 'Bahasa Indonesia', 'level' => 'Penutur Asli'],
+                    ['id' => 'lang-f2', 'name' => 'Bahasa Inggris', 'level' => 'Profesional (IELTS 7.0)'],
+                ],
+                'customSections' => [],
+            ],
+            default => self::sampleContent(),
+        };
+    }
+
     public static function fontOptions(): array
     {
         return [

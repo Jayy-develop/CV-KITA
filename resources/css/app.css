@@ -7,6 +7,10 @@
 
 @theme {
     --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --color-coral-500: #ea4c2a;
+    --color-coral-600: #d63e1e;
+    --color-obsidian: #141414;
+    --color-royal: #3b5bff;
 }
 
 @layer base {
@@ -21,9 +25,9 @@
 }
 
 .editor-canvas-bg {
-    background-color: #eef2f6;
-    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
-    background-size: 20px 20px;
+    background-color: #f3f4f6;
+    background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+    background-size: 22px 22px;
 }
 
 .cv-sheet {
@@ -33,6 +37,26 @@
     box-sizing: border-box;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+}
+
+/* Smooth subtle marquee for company trust strip */
+@keyframes marquee-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+    animation-play-state: paused;
 }
 
 @page {

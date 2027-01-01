@@ -32,6 +32,7 @@ export default function resumeEditor(config) {
         isExportingPdf: false,
         isUploadingPhoto: false,
         showShareModal: false,
+        showAtsPopover: false,
         copiedPublicUrl: false,
         toastMessage: '',
         toastType: 'success',
@@ -551,6 +552,55 @@ export default function resumeEditor(config) {
             if (key === 'summary') return Boolean((this.content.summary || '').trim());
             const arr = this.content[key];
             return Array.isArray(arr) && arr.length > 0;
+        },
+
+        get currentSectionTip() {
+            const tips = {
+                personal: 'Gunakan email profesional (nama@domain.com) dan sertakan tautan LinkedIn atau portofolio agar HRD bisa memverifikasi profilmu.',
+                summary: 'Tulis 2–4 kalimat padat yang merangkum lama pengalaman, keahlian inti, dan pencapaian terbesarmu.',
+                experiences: 'Awali tiap bullet point dengan kata kerja aktif + angka terukur (contoh: "Mengurangi waktu muat 62%" atau "Mengelola 12 klien").',
+                educations: 'Cantumkan IPK jika ≥ 3.30 serta prestasi akademik atau asisten laboratorium yang relevan.',
+                skills: 'Kelompokkan keahlian (mis. Backend, Frontend, Tools) dan masukkan kata kunci yang sesuai dengan deskripsi lowongan.',
+                projects: 'Tampilkan 1–3 proyek terbaik lengkap dengan peran, teknologi, dan dampak nyata atau tautan demo.',
+                certifications: 'Prioritaskan sertifikasi resmi industri yang masih berlaku atau relevan dengan posisi target.',
+                languages: 'Tuliskan tingkat kemahiran secara jelas (Penutur Asli, Profesional, Menengah, atau skor IELTS/TOEFL).',
+                custom: 'Gunakan bagian tambahan untuk organisasi, publikasi, pembicara komunitas, atau kegiatan sukarela.',
+            };
+            return tips[this.openSection] || tips.personal;
+        },
+
+        get atsChecks() {
+            const p = this.content.personal || {};
+            const hasIdentity = Boolean((p.fullName || '').trim() && (p.jobTitle || '').trim());
+            const hasContact = Boolean((p.email || '').trim() && ((p.phone || '').trim() || (p.linkedin || '').trim()));
+            const summaryLen = (this.content.summary || '').trim().length;
+            const hasSummary = summaryLen >= 60;
+            const exps = Array.isArray(this.content.experiences) ? this.content.experiences : [];
+            const hasExperience = exps.length > 0 && exps.some((e) => (e.role || '').trim() && (e.company || '').trim());
+            const allHighlights = exps.flatMap((e) => Array.isArray(e.highlights) ? e.highlights : []).filter((h) => (h || '').trim().length > 10);
+            const hasMetrics = allHighlights.some((h) => /\d/.test(h));
+            const hasEducation = Array.isArray(this.content.educations) && this.content.educations.some((e) => (e.institution || '').trim());
+            const hasSkills = Array.isArray(this.content.skills) && this.content.skills.some((s) => (s.items || '').trim());
+
+            return [
+                { label: 'Nama lengkap & posisi terisi', ok: hasIdentity, weight: 15 },
+                { label: 'Email + nomor telepon / LinkedIn', ok: hasContact, weight: 15 },
+                { label: 'Ringkasan profil padat (≥ 60 karakter)', ok: hasSummary, weight: 15 },
+                { label: 'Minimal 1 pengalaman kerja terisi', ok: hasExperience, weight: 20 },
+                { label: 'Poin pengalaman memuat angka terukur', ok: hasMetrics, weight: 15 },
+                { label: 'Riwayat pendidikan tercantum', ok: hasEducation, weight: 10 },
+                { label: 'Daftar keahlian / kata kunci terisi', ok: hasSkills, weight: 10 },
+            ];
+        },
+
+        get atsScore() {
+            return this.atsChecks.reduce((sum, item) => sum + (item.ok ? item.weight : 0), 0);
+        },
+
+        get atsLabel() {
+            if (this.atsScore >= 85) return 'Sangat Siap ATS';
+            if (this.atsScore >= 60) return 'Cukup Baik';
+            return 'Perlu Dilengkapi';
         },
     };
 }

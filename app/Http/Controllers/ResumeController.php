@@ -34,6 +34,12 @@ class ResumeController extends Controller
             Cookie::queue('cvkita_guest_token', $guestToken, 60 * 24 * 30);
         }
 
+        $theme = ResumeDefaultData::defaultTheme($templateSlug);
+        $color = (string) $request->query('color', '');
+        if (preg_match('/^#[0-9a-fA-F]{6}$/', $color)) {
+            $theme['accentColor'] = $color;
+        }
+
         $resume = Resume::create([
             'user_id' => $user?->id,
             'guest_token' => $user ? null : $guestToken,
@@ -41,7 +47,7 @@ class ResumeController extends Controller
             'slug' => Resume::generateUniqueSlug($user ? $user->name : 'cv-baru'),
             'template_slug' => $templateSlug,
             'language' => 'id',
-            'theme_config' => ResumeDefaultData::defaultTheme($templateSlug),
+            'theme_config' => $theme,
             'section_order' => ResumeDefaultData::defaultSectionOrder(),
             'content' => $blank ? ResumeDefaultData::emptyContent() : ResumeDefaultData::sampleContent(),
             'is_public' => false,

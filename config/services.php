@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'ai' => [
+        'provider' => env('AI_PROVIDER', 'auto'), // auto | openai | groq | openrouter
+        'api_key' => env('AI_API_KEY'),
+        'base_url' => env('AI_BASE_URL'),
+        'model' => env('AI_MODEL'),
+    ],
+
 ];

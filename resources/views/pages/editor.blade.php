@@ -10,6 +10,8 @@
         'uuid' => $resume->uuid,
         'updateUrl' => route('resumes.update', $resume),
         'photoUrl' => route('resumes.photo', $resume),
+        'aiFillUrl' => route('resumes.ai.fill', $resume),
+        'aiConfigured' => $aiConfigured ?? false,
         'pdfUrl' => route('resumes.export.pdf', $resume),
         'jsonUrl' => route('resumes.export.json', $resume),
         'csrfToken' => csrf_token(),
@@ -73,6 +75,16 @@
 
         {{-- Right Actions --}}
         <div class="flex items-center gap-1.5 sm:gap-2">
+            {{-- AI Fill Trigger --}}
+            <button type="button" @click="openAiModal()"
+                class="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 ring-1 ring-indigo-200 transition hover:bg-indigo-100">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                </svg>
+                <span class="hidden sm:inline">Isi pakai AI</span>
+                <span class="sm:hidden">AI</span>
+            </button>
+
             {{-- Live Score Pill --}}
             <div class="relative">
                 <button type="button" @click="showAtsPopover = !showAtsPopover"
@@ -249,6 +261,79 @@
                 <button type="button" @click="downloadPdf()" :disabled="isExportingPdf" class="ml-1 rounded-full bg-blue-600 px-4 py-1.5 text-[11px] font-bold text-white hover:bg-blue-500 disabled:opacity-60">Unduh PDF</button>
             </div>
         </section>
+    </div>
+
+    {{-- AI Fill Modal --}}
+    <div x-show="showAiModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+        <div @click.outside="!isGeneratingAi && (showAiModal = false)" class="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl sm:p-7">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+                        <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900">Susun Isi CV dengan AI</h2>
+                        <p class="text-[11px] font-medium text-slate-500">Tulis 2–3 kalimat santai, AI langsung mengisi seluruh CV-mu</p>
+                    </div>
+                </div>
+                <button type="button" @click="!isGeneratingAi && (showAiModal = false)" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">&times;</button>
+            </div>
+
+            <div class="mt-5 space-y-4">
+                <div x-show="aiError" x-cloak class="rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700" x-text="aiError"></div>
+
+                <div class="grid gap-3 sm:grid-cols-2">
+                    <div>
+                        <label class="mb-1 block text-[11px] font-bold text-slate-700">Nama Lengkap</label>
+                        <input type="text" x-model="aiForm.full_name" placeholder="Opsional"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-medium outline-none focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-[11px] font-bold text-slate-700">Posisi Tujuan</label>
+                        <input type="text" x-model="aiForm.target_role" placeholder="Contoh: Admin Keuangan"
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-medium outline-none focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="mb-1 block text-[11px] font-bold text-slate-700">Cerita Singkat Tentang Dirimu</label>
+                    <textarea x-model="aiForm.story" rows="5"
+                        placeholder="Contoh: Saya lulusan S1 Akuntansi 2025, pernah magang 5 bulan di bagian pembukuan, bisa Microsoft Excel & Accurate, teliti membuat laporan kas bulanan..."
+                        class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs leading-relaxed outline-none focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"></textarea>
+                    <p class="mt-1 text-[11px] text-slate-400">Hasil AI bisa langsung kamu edit atau batalkan lewat tombol Urungkan (Undo).</p>
+                </div>
+
+                <template x-if="!aiConfigured">
+                    <div class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-3.5 space-y-2">
+                        <div class="text-[11px] font-extrabold text-indigo-950">Masukkan API Key (OpenAI / Groq / OpenRouter)</div>
+                        <div class="grid gap-2 sm:grid-cols-12">
+                            <select x-model="aiForm.provider" class="rounded-xl border border-indigo-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-700 outline-none sm:col-span-4">
+                                <option value="auto">Otomatis</option>
+                                <option value="openai">OpenAI</option>
+                                <option value="groq">Groq</option>
+                                <option value="openrouter">OpenRouter</option>
+                            </select>
+                            <input type="password" x-model="aiForm.api_key" placeholder="Tempel API key (sk-... / gsk_... / sk-or-...)"
+                                class="rounded-xl border border-indigo-200 bg-white px-3 py-2 text-xs outline-none focus:border-indigo-500 sm:col-span-8">
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <div class="mt-6 flex items-center justify-end gap-2">
+                <button type="button" @click="!isGeneratingAi && (showAiModal = false)" class="rounded-full bg-slate-100 px-5 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-200">Batal</button>
+                <button type="button" @click="generateWithAi()" :disabled="isGeneratingAi"
+                    class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-2.5 text-xs font-bold text-white shadow-md transition hover:shadow-lg disabled:cursor-wait disabled:opacity-70">
+                    <svg x-show="isGeneratingAi" x-cloak class="h-3.5 w-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                    </svg>
+                    <span x-text="isGeneratingAi ? 'Menyusun CV...' : 'Susun Isi CV'"></span>
+                </button>
+            </div>
+        </div>
     </div>
 
     {{-- Share Modal --}}

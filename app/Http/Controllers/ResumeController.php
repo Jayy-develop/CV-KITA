@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Resume;
 use App\Models\Template;
+use App\Services\AiResumeGeneratorService;
 use App\Services\PdfGeneratorService;
 use App\Services\ResumeDefaultData;
 use Illuminate\Http\JsonResponse;
@@ -102,7 +103,7 @@ class ResumeController extends Controller
         return redirect()->route('resumes.edit', $resume);
     }
 
-    public function edit(Request $request, Resume $resume): View
+    public function edit(Request $request, Resume $resume, AiResumeGeneratorService $aiService): View
     {
         $this->authorizeResume($request, $resume);
 
@@ -116,6 +117,7 @@ class ResumeController extends Controller
             'sampleContent' => ResumeDefaultData::sampleContent(),
             'emptyContent' => ResumeDefaultData::emptyContent(),
             'defaultSectionOrder' => ResumeDefaultData::defaultSectionOrder(),
+            'aiConfigured' => $aiService->isServerConfigured(),
         ]);
     }
 

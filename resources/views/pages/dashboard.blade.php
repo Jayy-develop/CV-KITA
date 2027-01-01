@@ -26,6 +26,11 @@
                     </svg>
                 </form>
 
+                <a href="{{ route('ai.builder') }}" class="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-4 py-2.5 text-xs font-extrabold text-white backdrop-blur-xs transition hover:-translate-y-0.5 hover:bg-white/25">
+                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+                    Buat pakai AI
+                </a>
+
                 <button @click="showCreateModal = true" class="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-extrabold text-blue-700 shadow-md transition hover:-translate-y-0.5 hover:bg-blue-50">
                     + Buat CV Baru
                 </button>

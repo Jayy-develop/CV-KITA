@@ -3,6 +3,8 @@ export default function resumeEditor(config) {
         resumeUuid: config.uuid,
         updateUrl: config.updateUrl,
         photoUrl: config.photoUrl,
+        aiFillUrl: config.aiFillUrl,
+        aiConfigured: Boolean(config.aiConfigured),
         pdfUrl: config.pdfUrl,
         jsonUrl: config.jsonUrl,
         csrfToken: config.csrfToken,
@@ -31,6 +33,16 @@ export default function resumeEditor(config) {
         saveTimer: null,
         isExportingPdf: false,
         isUploadingPhoto: false,
+        showAiModal: false,
+        isGeneratingAi: false,
+        aiError: '',
+        aiForm: {
+            full_name: '',
+            target_role: '',
+            story: '',
+            provider: 'auto',
+            api_key: '',
+        },
         showShareModal: false,
         showAtsPopover: false,
         copiedPublicUrl: false,
@@ -359,6 +371,73 @@ export default function resumeEditor(config) {
                     this.toastMessage = '';
                 }
             }, 3200);
+        },
+
+        openAiModal() {
+            this.aiError = '';
+            if (!this.aiForm.full_name && this.content?.personal?.fullName) {
+                this.aiForm.full_name = this.content.personal.fullName;
+            }
+            if (!this.aiForm.target_role && this.content?.personal?.jobTitle) {
+                this.aiForm.target_role = this.content.personal.jobTitle;
+            }
+            this.showAiModal = true;
+        },
+
+        async generateWithAi() {
+            if (this.isGeneratingAi) return;
+            const story = (this.aiForm.story || '').trim();
+            if (story.length < 20) {
+                this.aiError = 'Tulis cerita singkat minimal 20 karakter dulu ya supaya AI bisa menyusun CV dengan rapi.';
+                return;
+            }
+            if (!this.aiConfigured && !(this.aiForm.api_key || '').trim()) {
+                this.aiError = 'Tempel API key OpenAI / Groq / OpenRouter dulu untuk mencoba.';
+                return;
+            }
+
+            this.isGeneratingAi = true;
+            this.aiError = '';
+
+            try {
+                const res = await fetch(this.aiFillUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': this.csrfToken,
+                    },
+                    body: JSON.stringify({
+                        full_name: this.aiForm.full_name,
+                        target_role: this.aiForm.target_role,
+                        story,
+                        language: this.language,
+                        provider: this.aiForm.provider,
+                        api_key: this.aiForm.api_key || undefined,
+                    }),
+                });
+
+                const data = await res.json();
+                if (!res.ok || !data.ok) {
+                    this.aiError = data.message || 'Gagal menyusun CV dengan AI. Coba lagi sebentar.';
+                    return;
+                }
+
+                this.title = data.title || this.title;
+                this.content = data.content;
+                this.ensureStructure();
+                this.pushHistory();
+                this.saveStatus = 'saved';
+                this.lastSavedAt = data.saved_at || this.lastSavedAt;
+                this.showAiModal = false;
+                this.aiForm.api_key = '';
+                this.showToast('CV berhasil disusun oleh AI! Langsung bisa kamu edit.');
+            } catch (err) {
+                console.error(err);
+                this.aiError = 'Koneksi terputus saat menghubungi AI. Silakan coba lagi.';
+            } finally {
+                this.isGeneratingAi = false;
+            }
         },
 
         // Section helpers

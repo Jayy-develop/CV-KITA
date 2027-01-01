@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AiResumeController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
@@ -10,6 +11,12 @@ use Illuminate\Support\Facades\Route;
 // Public marketing & template gallery
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/templates', [HomeController::class, 'templates'])->name('templates.index');
+
+// AI CV Generator
+Route::get('/buat-dengan-ai', [AiResumeController::class, 'show'])->name('ai.builder');
+Route::post('/ai/generate-cv', [AiResumeController::class, 'generateAndCreate'])
+    ->middleware('throttle:12,1')
+    ->name('ai.generate');
 
 // Quick start (works for both guests & authenticated users)
 Route::get('/start', [ResumeController::class, 'quickStart'])->name('resumes.quick-start');
@@ -35,6 +42,9 @@ Route::post('/resumes', [ResumeController::class, 'store'])->name('resumes.store
 Route::get('/editor/{resume}', [ResumeController::class, 'edit'])->name('resumes.edit');
 Route::put('/editor/{resume}', [ResumeController::class, 'update'])->name('resumes.update');
 Route::post('/editor/{resume}/photo', [ResumeController::class, 'uploadPhoto'])->name('resumes.photo');
+Route::post('/editor/{resume}/ai-fill', [AiResumeController::class, 'fillExisting'])
+    ->middleware('throttle:12,1')
+    ->name('resumes.ai.fill');
 Route::post('/editor/{resume}/duplicate', [ResumeController::class, 'duplicate'])->name('resumes.duplicate');
 Route::delete('/editor/{resume}', [ResumeController::class, 'destroy'])->name('resumes.destroy');
 Route::get('/editor/{resume}/export/json', [ResumeController::class, 'exportJson'])->name('resumes.export.json');

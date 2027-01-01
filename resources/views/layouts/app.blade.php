@@ -184,9 +184,8 @@
                         </ul>
                     </div>
                 </div>
-                <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-100 pt-6 text-xs text-slate-400 sm:flex-row">
+                <div class="mt-10 flex flex-col items-center justify-center gap-3 border-t border-slate-100 pt-6 text-xs text-slate-400 sm:flex-row sm:justify-between">
                     <span>&copy; {{ date('Y') }} CV Kita · Gratis & ramah untuk semua kalangan.</span>
-                    <span class="rounded-full bg-slate-100 px-3.5 py-1 font-semibold text-slate-600">Bahasa Indonesia · Format A4</span>
                 </div>
             </div>
         </footer>

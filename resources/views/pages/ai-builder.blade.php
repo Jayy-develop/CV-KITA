@@ -1,6 +1,34 @@
 @extends('layouts.app')
 
-@section('title', 'Buat CV dengan AI — CV Kita')
+@section('title', 'Buat CV Pakai AI Gratis Online — Otomatis Jadi PDF A4 | CV Kita')
+@section('meta_description', 'Cukup ceritakan pengalaman, pendidikan, dan keahlianmu dalam 2–3 kalimat santai. Asisten AI CV Kita langsung menyusun CV profesional Bahasa Indonesia atau Inggris siap edit & unduh PDF.')
+@section('meta_keywords', 'buat cv pakai ai, bikin cv otomatis dengan ai, generator cv ai bahasa indonesia, buat cv ai gratis, bikin cv otomatis pdf')
+
+@push('schema')
+@php
+    $siteUrl = rtrim((string) config('app.url', 'https://cvkita.biz.id'), '/');
+    $aiBreadcrumb = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => $siteUrl.'/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Buat CV pakai AI', 'item' => $siteUrl.'/buat-dengan-ai'],
+        ],
+    ];
+    $aiAppSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebApplication',
+        'name' => 'Asisten AI Pembuat CV — CV Kita',
+        'url' => $siteUrl.'/buat-dengan-ai',
+        'applicationCategory' => 'BusinessApplication',
+        'operatingSystem' => 'Web',
+        'inLanguage' => 'id-ID',
+        'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'IDR'],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($aiBreadcrumb, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($aiAppSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 @php

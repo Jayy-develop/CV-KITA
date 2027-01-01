@@ -6,7 +6,11 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PublicResumeController;
 use App\Http\Controllers\ResumeController;
+use App\Http\Controllers\SeoController;
 use Illuminate\Support\Facades\Route;
+
+// SEO Sitemap
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
 
 // Public marketing & template gallery
 Route::get('/', [HomeController::class, 'index'])->name('home');

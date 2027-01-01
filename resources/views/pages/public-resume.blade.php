@@ -1,8 +1,37 @@
 @extends('layouts.app')
 
-@section('title', ($resume->content['personal']['fullName'] ?? $resume->title).' — CV Kita')
+@php
+    $pubName = trim((string) ($resume->content['personal']['fullName'] ?? '')) ?: $resume->title;
+    $pubRole = trim((string) ($resume->content['personal']['jobTitle'] ?? ''));
+    $pubSummary = trim((string) ($resume->content['summary'] ?? ''));
+    $pubDesc = $pubSummary !== ''
+        ? \Illuminate\Support\Str::limit($pubSummary, 155)
+        : 'Lihat dan unduh CV online '.$pubName.($pubRole ? ' ('.$pubRole.')' : '').' yang dibuat dengan CV Kita.';
+@endphp
+
+@section('title', $pubName.($pubRole ? ' — '.$pubRole : '').' | CV Kita')
+@section('meta_description', $pubDesc)
+@section('og_type', 'profile')
 @section('hide_nav', true)
 @section('hide_footer', true)
+
+@push('schema')
+@php
+    $siteUrl = rtrim((string) config('app.url', 'https://cvkita.biz.id'), '/');
+    $personSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'ProfilePage',
+        'url' => $siteUrl.'/cv/'.$resume->slug,
+        'mainEntity' => array_filter([
+            '@type' => 'Person',
+            'name' => $pubName,
+            'jobTitle' => $pubRole ?: null,
+            'description' => $pubSummary ?: null,
+        ]),
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($personSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 <div class="min-h-screen editor-canvas-bg pb-24">

@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Daftar Gratis — CV Kita')
+@section('meta_description', 'Daftar akun gratis di CV Kita untuk menyimpan banyak versi CV, mengganti template, dan berbagi link CV online.')
+@section('robots', 'noindex, nofollow')
 @section('hide_nav', true)
 @section('hide_footer', true)
 

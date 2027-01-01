@@ -1,6 +1,131 @@
 @extends('layouts.app')
 
-@section('title', 'CV Kita — Buat CV Rapi & Modern dalam 5 Menit')
+@section('title', 'CV Kita — Buat CV Online Gratis, Rapi & ATS Friendly (Manual & AI)')
+@section('meta_description', 'Buat CV online gratis di CV Kita dalam 5 menit. Pilih template CV ATS-friendly & modern, susun CV otomatis pakai AI dari cerita singkat, lalu unduh PDF ukuran A4 tanpa watermark.')
+@section('meta_keywords', 'buat cv online gratis, bikin cv gratis pdf, template cv ats friendly indonesia, buat cv pakai ai, cv maker gratis tanpa watermark, contoh cv fresh graduate, cv lamaran kerja')
+
+@push('schema')
+@php
+    $siteUrl = rtrim((string) config('app.url', 'https://cvkita.biz.id'), '/');
+    $homeSchemas = [
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            'name' => 'CV Kita',
+            'alternateName' => 'CV Kita Indonesia',
+            'url' => $siteUrl.'/',
+            'inLanguage' => 'id-ID',
+            'description' => 'Pembuat CV online gratis di Indonesia dengan template ATS-friendly, modern minimalis, asisten AI otomatis, dan ekspor PDF A4 tanpa watermark.',
+        ],
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'Organization',
+            'name' => 'CV Kita',
+            'url' => $siteUrl.'/',
+            'logo' => $siteUrl.'/images/logo-cv-kita.svg',
+        ],
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'SoftwareApplication',
+            'name' => 'CV Kita — Pembuat CV Online Gratis & AI',
+            'applicationCategory' => 'BusinessApplication',
+            'operatingSystem' => 'Web',
+            'inLanguage' => 'id-ID',
+            'url' => $siteUrl.'/',
+            'image' => $siteUrl.'/images/og-cv-kita.png',
+            'description' => 'Aplikasi web gratis untuk membuat CV lamaran kerja rapi ukuran A4 secara manual maupun otomatis menggunakan AI, lengkap dengan unduhan PDF tanpa watermark.',
+            'offers' => [
+                '@type' => 'Offer',
+                'price' => '0',
+                'priceCurrency' => 'IDR',
+            ],
+            'featureList' => [
+                'Buat CV otomatis pakai AI dari cerita singkat',
+                'Template CV ATS-Friendly, Modern Minimalis, dan Elegan 2 Kolom',
+                'Unduh PDF ukuran A4 gratis tanpa watermark',
+                'Skor kelengkapan CV real-time',
+                'Bagikan tautan CV online ke HRD atau LinkedIn',
+            ],
+        ],
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'HowTo',
+            'name' => 'Cara Membuat CV Online Gratis di CV Kita',
+            'description' => 'Langkah mudah membuat CV lamaran kerja rapi ukuran A4 dalam 5 menit secara gratis.',
+            'totalTime' => 'PT5M',
+            'step' => [
+                [
+                    '@type' => 'HowToStep',
+                    'position' => 1,
+                    'name' => 'Pilih Template atau Mulai dengan AI',
+                    'text' => 'Pilih contoh CV siap edit, pilih gaya template favorit, atau ceritakan singkat profilmu ke Asisten AI CV Kita.',
+                ],
+                [
+                    '@type' => 'HowToStep',
+                    'position' => 2,
+                    'name' => 'Isi dan Rapikan Data Diri',
+                    'text' => 'Lengkapi data diri, ringkasan profil, pengalaman kerja atau magang, pendidikan, dan keahlian sambil melihat hasil langsung di kertas A4.',
+                ],
+                [
+                    '@type' => 'HowToStep',
+                    'position' => 3,
+                    'name' => 'Unduh PDF A4 atau Bagikan Tautan',
+                    'text' => 'Unduh file PDF ukuran A4 yang tajam tanpa watermark atau aktifkan tautan CV online untuk dikirim ke HRD.',
+                ],
+            ],
+        ],
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => [
+                [
+                    '@type' => 'Question',
+                    'name' => 'Apakah CV Kita benar-benar gratis?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => 'Ya, gratis! Kamu bisa membuat CV, mengganti template dan warna, memakai asisten AI, sampai mengunduh file PDF ukuran A4 tanpa watermark.',
+                    ],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'Bagaimana cara membuat CV otomatis pakai AI di CV Kita?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => 'Buka halaman Buat pakai AI, tuliskan 2–3 kalimat santai mengenai pendidikan, pengalaman kerja atau magang, dan keahlianmu, lalu klik Susun CV Otomatis. AI langsung merapikannya jadi CV siap edit dan unduh PDF.',
+                    ],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'Apakah harus daftar akun dulu sebelum mencoba?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => 'Tidak harus. Kamu bisa langsung klik Buat CV Gratis Sekarang dan mulai mengetik. Jika ingin menyimpan banyak versi CV agar tidak hilang, kamu bisa daftar akun gratis kapan saja.',
+                    ],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'Apakah CV Kita aman untuk melamar ke BUMN, bank, dan perusahaan swasta?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => 'Sangat aman. Format CV kami dibuat rapi mengikuti standar seleksi HRD (ATS-friendly) sehingga tulisan di dalam PDF mudah dibaca oleh rekruter maupun sistem seleksi otomatis.',
+                    ],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'Bisakah membuat CV dari HP?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => 'Bisa. Tampilan editor otomatis menyesuaikan layar HP dengan tombol pindah cepat antara kolom isian dan tampilan kertas A4.',
+                    ],
+                ],
+            ],
+        ],
+    ];
+@endphp
+@foreach ($homeSchemas as $schemaItem)
+<script type="application/ld+json">{!! json_encode($schemaItem, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endforeach
+@endpush
 
 @section('content')
 @php
@@ -601,7 +726,8 @@
 
         @php
             $faqs = [
-                ['q' => 'Apakah CV Kita benar-benar gratis?', 'a' => 'Ya, gratis! Kamu bisa membuat CV, mengganti template & warna, sampai mengunduh file PDF ukuran A4 tanpa watermark.'],
+                ['q' => 'Apakah CV Kita benar-benar gratis?', 'a' => 'Ya, gratis! Kamu bisa membuat CV, mengganti template & warna, memakai asisten AI, sampai mengunduh file PDF ukuran A4 tanpa watermark.'],
+                ['q' => 'Bagaimana cara membuat CV otomatis pakai AI di CV Kita?', 'a' => 'Buka halaman Buat pakai AI, tuliskan 2–3 kalimat santai mengenai pendidikan, pengalaman kerja atau magang, dan keahlianmu, lalu klik Susun CV Otomatis. AI langsung merapikannya jadi CV siap edit dan unduh PDF.'],
                 ['q' => 'Apakah harus daftar akun dulu sebelum mencoba?', 'a' => 'Tidak harus. Kamu bisa langsung klik "Buat CV Gratis Sekarang" dan mulai mengetik. Kalau nanti ingin menyimpan banyak CV agar tidak hilang, baru daftar akun secara gratis.'],
                 ['q' => 'Apakah aman digunakan untuk melamar ke BUMN, bank, dan perusahaan swasta?', 'a' => 'Sangat aman. Format CV kami dibuat rapi mengikuti standar seleksi HRD sehingga tulisan di dalam PDF mudah dibaca oleh rekruter maupun sistem seleksi otomatis.'],
                 ['q' => 'Bisakah dipakai dari HP?', 'a' => 'Bisa. Tampilan editor otomatis menyesuaikan layar HP dengan tombol pindah cepat antara kolom isian dan tampilan kertas A4.'],

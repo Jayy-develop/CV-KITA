@@ -1,0 +1,17 @@
+{
+  "name": "CV Kita — Buat CV Rapi & Modern Gratis",
+  "short_name": "CV Kita",
+  "description": "Pembuat CV online gratis di Indonesia dengan template ATS-friendly, asisten AI otomatis, dan ekspor PDF A4 tanpa watermark.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#2563EB",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

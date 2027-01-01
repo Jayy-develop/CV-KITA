@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'CV Saya — CV Kita')
+@section('robots', 'noindex, nofollow')
 
 @section('content')
 <div x-data="{ showCreateModal: false }" class="min-h-[calc(100vh-8rem)] bg-[#F8FAFC] py-8">

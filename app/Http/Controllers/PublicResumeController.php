@@ -39,6 +39,7 @@ class PublicResumeController extends Controller
         return response($pdfBytes, 200, [
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+            'X-Robots-Tag' => 'noindex, nofollow',
         ]);
     }
 }

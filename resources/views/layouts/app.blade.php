@@ -1,17 +1,67 @@
+@php
+    $appBaseUrl = rtrim((string) config('app.url', 'https://cvkita.biz.id'), '/');
+    $currentPath = '/'.ltrim(request()->path(), '/');
+    if ($currentPath === '//' || request()->path() === '/') {
+        $currentPath = '/';
+    }
+    $defaultCanonical = $appBaseUrl.($currentPath === '/' ? '/' : $currentPath);
+    $seoDecode = static fn (string $val): string => html_entity_decode(trim($val), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $seoTitle = $seoDecode($__env->yieldContent('title', 'CV Kita — Buat CV Online Gratis, Rapi & ATS Friendly (Manual & AI)'));
+    $seoDescription = $seoDecode($__env->yieldContent('meta_description', 'Buat CV online gratis di CV Kita dalam 5 menit. Pilih template CV ATS-friendly & modern, susun otomatis pakai AI, dan unduh PDF ukuran A4 tanpa watermark.'));
+    $seoKeywords = $seoDecode($__env->yieldContent('meta_keywords', 'buat cv online gratis, bikin cv gratis, template cv ats friendly, buat cv pakai ai, cv maker indonesia, contoh cv lamaran kerja, cv pdf a4'));
+    $seoRobots = $seoDecode($__env->yieldContent('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'));
+    $seoCanonical = $seoDecode($__env->yieldContent('canonical', $defaultCanonical));
+    $seoOgType = $seoDecode($__env->yieldContent('og_type', 'website'));
+    $seoOgImage = $seoDecode($__env->yieldContent('og_image', $appBaseUrl.'/images/og-cv-kita.png'));
+@endphp
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'CV Kita — Buat CV Rapi & Modern dalam 5 Menit')</title>
+    <title>{{ $seoTitle }}</title>
+
+    {{-- Primary SEO Meta --}}
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta name="keywords" content="{{ $seoKeywords }}">
+    <meta name="author" content="CV Kita">
+    <meta name="robots" content="{{ $seoRobots }}">
+    <meta name="googlebot" content="{{ $seoRobots }}">
+    <meta name="theme-color" content="#2563EB">
+    <link rel="canonical" href="{{ $seoCanonical }}">
+    <link rel="alternate" hreflang="id" href="{{ $seoCanonical }}">
+    <link rel="alternate" hreflang="x-default" href="{{ $seoCanonical }}">
+
+    {{-- Open Graph / WhatsApp / Facebook / LinkedIn --}}
+    <meta property="og:type" content="{{ $seoOgType }}">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="CV Kita">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:url" content="{{ $seoCanonical }}">
+    <meta property="og:image" content="{{ $seoOgImage }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="CV Kita — Pembuat CV Online Gratis & Asisten AI Indonesia">
+
+    {{-- Twitter / X Card --}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image" content="{{ $seoOgImage }}">
+
+    {{-- Icons & Web Manifest --}}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/favicon.svg">
+    <link rel="manifest" href="/site.webmanifest">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @stack('schema')
     @stack('head')
 </head>
 <body class="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">

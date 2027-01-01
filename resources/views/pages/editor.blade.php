@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Editor: '.$resume->title.' — CV Kita')
+@section('robots', 'noindex, nofollow')
 @section('hide_nav', true)
 @section('hide_footer', true)
 

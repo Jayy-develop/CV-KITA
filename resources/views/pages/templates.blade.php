@@ -1,6 +1,32 @@
 @extends('layouts.app')
 
-@section('title', 'Template CV — CV Kita')
+@section('title', 'Template CV ATS Friendly & Modern Gratis (PDF A4) — CV Kita')
+@section('meta_description', 'Pilih koleksi template CV ATS friendly, modern minimalis, dan elegan 2 kolom gratis di CV Kita. Cocok untuk fresh graduate, pelamar BUMN, bank, dan profesional.')
+@section('meta_keywords', 'template cv ats friendly, template cv gratis, desain cv modern minimalis, template cv fresh graduate, contoh template cv bahasa indonesia')
+
+@push('schema')
+@php
+    $siteUrl = rtrim((string) config('app.url', 'https://cvkita.biz.id'), '/');
+    $tplBreadcrumb = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => $siteUrl.'/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Template CV', 'item' => $siteUrl.'/templates'],
+        ],
+    ];
+    $tplCollection = [
+        '@context' => 'https://schema.org',
+        '@type' => 'CollectionPage',
+        'name' => 'Koleksi Template CV Gratis — CV Kita',
+        'url' => $siteUrl.'/templates',
+        'inLanguage' => 'id-ID',
+        'description' => 'Koleksi template CV ukuran A4 gratis: Klasik Rapi (ATS-Friendly), Modern Minimalis, dan Elegan 2 Kolom.',
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($tplBreadcrumb, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($tplCollection, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 <div x-data="{ query: '', preset: 'freshgrad' }" class="min-h-[calc(100vh-8rem)] bg-[#F8FAFC] pb-20">

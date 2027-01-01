@@ -1,2 +1,14 @@
 User-agent: *
-Disallow:
+Allow: /
+Allow: /buat-dengan-ai
+Allow: /templates
+Allow: /cv/
+Disallow: /editor/
+Disallow: /dashboard
+Disallow: /start
+Disallow: /ai/
+Disallow: /login
+Disallow: /register
+Disallow: /resumes
+
+Sitemap: https://cvkita.biz.id/sitemap.xml

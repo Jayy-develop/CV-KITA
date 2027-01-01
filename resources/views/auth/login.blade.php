@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Masuk — CV Kita')
+@section('meta_description', 'Masuk ke akun CV Kita untuk mengelola, mengedit, dan mengunduh koleksi CV lamaran kerja milikmu.')
+@section('robots', 'noindex, nofollow')
 @section('hide_nav', true)
 @section('hide_footer', true)
 

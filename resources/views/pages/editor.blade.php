@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Studio: '.$resume->title.' — CV KITA')
+@section('title', 'Editor: '.$resume->title.' — CV Kita')
 @section('hide_nav', true)
 @section('hide_footer', true)
 
@@ -32,26 +32,26 @@
     ];
 
     $navSections = [
-        ['id' => 'personal', 'num' => '01', 'label' => 'Profil'],
-        ['id' => 'summary', 'num' => '02', 'label' => 'Bio'],
-        ['id' => 'experiences', 'num' => '03', 'label' => 'Kerja'],
-        ['id' => 'educations', 'num' => '04', 'label' => 'Studi'],
-        ['id' => 'skills', 'num' => '05', 'label' => 'Skill'],
-        ['id' => 'projects', 'num' => '06', 'label' => 'Proyek'],
-        ['id' => 'certifications', 'num' => '07', 'label' => 'Sertif'],
-        ['id' => 'languages', 'num' => '08', 'label' => 'Bahasa'],
-        ['id' => 'custom', 'num' => '09', 'label' => 'Lain'],
+        ['id' => 'personal', 'label' => 'Profil', 'icon' => 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z'],
+        ['id' => 'summary', 'label' => 'Ringkas', 'icon' => 'M4 6h16M4 12h16M4 18h10'],
+        ['id' => 'experiences', 'label' => 'Kerja', 'icon' => 'M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'],
+        ['id' => 'educations', 'label' => 'Studi', 'icon' => 'M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z'],
+        ['id' => 'skills', 'label' => 'Keahlian', 'icon' => 'M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z'],
+        ['id' => 'projects', 'label' => 'Karya', 'icon' => 'M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z'],
+        ['id' => 'certifications', 'label' => 'Sertif', 'icon' => 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z'],
+        ['id' => 'languages', 'label' => 'Bahasa', 'icon' => 'M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129'],
+        ['id' => 'custom', 'label' => 'Lain', 'icon' => 'M12 6v6m0 0v6m0-6h6m-6 0H6'],
     ];
 @endphp
 
 <div
     x-data="resumeEditor(@js($editorConfig))"
-    class="flex h-screen flex-col overflow-hidden bg-[#F7F7F5]"
+    class="flex h-screen flex-col overflow-hidden bg-[#F8FAFC]"
 >
-    {{-- ================= SLIM 52PX TOP BAR ================= --}}
-    <header class="z-30 flex h-[52px] shrink-0 items-center justify-between gap-2 border-b border-[#09090B]/12 bg-white px-3">
+    {{-- ================= CLEAN MODERN TOP BAR ================= --}}
+    <header class="z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-white px-3 sm:px-4">
         {{-- Left --}}
-        <div class="flex min-w-0 items-center gap-2">
+        <div class="flex min-w-0 items-center gap-2.5">
             <a href="{{ auth()->check() ? route('dashboard') : route('home') }}" title="Kembali" class="group inline-flex items-center">
                 <x-brand-logo size="sm" :show-text="false" />
             </a>
@@ -61,38 +61,41 @@
                 x-model="title"
                 @input="markDirty()"
                 placeholder="Judul CV..."
-                class="w-32 truncate rounded-md border border-transparent px-2 py-1 text-xs font-bold text-[#09090B] outline-none hover:bg-[#F7F7F5] focus:border-[#0047FF] focus:bg-white sm:w-56"
+                class="w-32 truncate rounded-xl border border-transparent px-2.5 py-1.5 text-xs font-bold text-slate-900 outline-none transition hover:bg-slate-100 focus:border-blue-500 focus:bg-white sm:w-56"
             >
 
-            <span class="hidden items-center gap-1.5 text-[11px] font-semibold text-zinc-500 md:inline-flex">
-                <span class="h-2 w-2 rounded-full"
-                    :class="saveStatus === 'saving' ? 'bg-[#0047FF] animate-pulse' : (saveStatus === 'saved' ? 'bg-emerald-500' : (saveStatus === 'error' ? 'bg-rose-500' : 'bg-amber-500'))"></span>
+            <span class="hidden items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-500 md:inline-flex">
+                <span class="h-1.5 w-1.5 rounded-full"
+                    :class="saveStatus === 'saving' ? 'bg-blue-500 animate-pulse' : (saveStatus === 'saved' ? 'bg-emerald-500' : (saveStatus === 'error' ? 'bg-rose-500' : 'bg-amber-500'))"></span>
                 <span x-text="saveStatus === 'saving' ? 'Menyimpan...' : (saveStatus === 'saved' ? 'Tersimpan' : 'Belum disimpan')"></span>
             </span>
         </div>
 
         {{-- Right Actions --}}
-        <div class="flex items-center gap-1.5">
-            {{-- Live ATS Score Pill --}}
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            {{-- Live Score Pill --}}
             <div class="relative">
                 <button type="button" @click="showAtsPopover = !showAtsPopover"
-                    :class="atsScore >= 85 ? 'bg-[#09090B] text-[#C8FF00]' : (atsScore >= 60 ? 'bg-[#0047FF] text-white' : 'bg-rose-600 text-white')"
-                    class="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition hover:opacity-90">
+                    :class="atsScore >= 85 ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : (atsScore >= 60 ? 'bg-blue-50 text-blue-700 ring-blue-200' : 'bg-amber-50 text-amber-700 ring-amber-200')"
+                    class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold ring-1 transition hover:opacity-90">
                     <span>Skor CV</span>
                     <span x-text="atsScore + '%'"></span>
                 </button>
 
                 <div x-show="showAtsPopover" x-cloak @click.outside="showAtsPopover = false"
-                    class="absolute right-0 mt-2 w-72 rounded-xl border border-zinc-200 bg-white p-4 shadow-2xl">
-                    <div class="flex items-center justify-between border-b border-zinc-100 pb-2.5">
-                        <span class="text-xs font-bold text-zinc-600">Kelengkapan CV</span>
-                        <span class="rounded-full bg-[#09090B] px-2.5 py-0.5 text-xs font-bold text-[#C8FF00]" x-text="atsScore + '/100'"></span>
+                    class="absolute right-0 mt-2 w-72 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <div>
+                            <div class="text-xs font-bold text-slate-400">Kelengkapan CV</div>
+                            <div class="text-base font-extrabold text-slate-900" x-text="atsLabel"></div>
+                        </div>
+                        <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-extrabold text-emerald-700" x-text="atsScore + '/100'"></span>
                     </div>
-                    <ul class="mt-3 space-y-2 text-[11px]">
+                    <ul class="mt-3.5 space-y-2 text-xs">
                         <template x-for="(chk, i) in atsChecks" :key="i">
-                            <li class="flex items-center gap-2" :class="chk.ok ? 'text-[#09090B] font-semibold' : 'text-zinc-400'">
-                                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-xs font-mono-tech text-[9px] font-bold"
-                                    :class="chk.ok ? 'bg-[#C8FF00] text-[#09090B]' : 'bg-zinc-100 text-zinc-400'"
+                            <li class="flex items-center gap-2" :class="chk.ok ? 'text-slate-800 font-semibold' : 'text-slate-400'">
+                                <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold"
+                                    :class="chk.ok ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-400'"
                                     x-text="chk.ok ? '✓' : '·'"></span>
                                 <span x-text="chk.label"></span>
                             </li>
@@ -102,11 +105,11 @@
             </div>
 
             {{-- Undo / Redo --}}
-            <div class="hidden items-center rounded-md border border-[#09090B]/12 bg-[#F7F7F5] p-0.5 sm:flex">
-                <button type="button" @click="undo()" :disabled="!canUndo" title="Undo" class="rounded-sm p-1 text-zinc-600 hover:bg-white disabled:opacity-30">
+            <div class="hidden items-center rounded-full bg-slate-100 p-0.5 sm:flex">
+                <button type="button" @click="undo()" :disabled="!canUndo" title="Urungkan" class="rounded-full p-1.5 text-slate-600 transition hover:bg-white disabled:opacity-30">
                     <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 015 5v2M3 10l4-4m-4 4l4 4"/></svg>
                 </button>
-                <button type="button" @click="redo()" :disabled="!canRedo" title="Redo" class="rounded-sm p-1 text-zinc-600 hover:bg-white disabled:opacity-30">
+                <button type="button" @click="redo()" :disabled="!canRedo" title="Ulangi" class="rounded-full p-1.5 text-slate-600 transition hover:bg-white disabled:opacity-30">
                     <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10H11a5 5 0 00-5 5v2m15-7l-4-4m4 4l-4 4"/></svg>
                 </button>
             </div>
@@ -114,95 +117,96 @@
             {{-- Opsi --}}
             <div x-data="{ open: false }" class="relative">
                 <button type="button" @click="open = !open"
-                    class="rounded-md border border-[#09090B]/12 bg-white px-2.5 py-1.5 font-mono-tech text-[10px] font-bold uppercase text-[#09090B] hover:border-[#09090B]">
-                    •••
+                    class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                    Opsi
                 </button>
                 <div x-show="open" x-cloak @click.outside="open = false"
-                    class="absolute right-0 mt-1.5 w-52 rounded-xl border border-zinc-200 bg-white p-1.5 text-xs shadow-2xl">
-                    <button type="button" @click="loadSampleData(); open = false" class="flex w-full rounded-lg px-3 py-2 text-left font-semibold hover:bg-zinc-100">Muat Contoh CV</button>
-                    <a :href="jsonUrl" @click="open = false" class="flex w-full rounded-lg px-3 py-2 text-left font-semibold hover:bg-zinc-100">Simpan File Cadangan</a>
-                    <label class="flex w-full cursor-pointer rounded-lg px-3 py-2 text-left font-semibold hover:bg-zinc-100">
+                    class="absolute right-0 mt-2 w-52 rounded-2xl border border-slate-200 bg-white p-1.5 text-xs shadow-2xl">
+                    <button type="button" @click="loadSampleData(); open = false" class="flex w-full rounded-xl px-3 py-2 text-left font-semibold text-slate-700 hover:bg-slate-100">Muat Contoh CV</button>
+                    <a :href="jsonUrl" @click="open = false" class="flex w-full rounded-xl px-3 py-2 text-left font-semibold text-slate-700 hover:bg-slate-100">Simpan File Cadangan</a>
+                    <label class="flex w-full cursor-pointer rounded-xl px-3 py-2 text-left font-semibold text-slate-700 hover:bg-slate-100">
                         Buka File Cadangan
                         <input type="file" accept=".json,application/json" @change="importJson($event); open = false" class="hidden">
                     </label>
-                    <div class="my-1 border-t border-zinc-100"></div>
-                    <button type="button" @click="clearAllData(); open = false" class="flex w-full rounded-lg px-3 py-2 text-left font-semibold text-rose-600 hover:bg-rose-50">Kosongkan Semua</button>
+                    <div class="my-1 border-t border-slate-100"></div>
+                    <button type="button" @click="clearAllData(); open = false" class="flex w-full rounded-xl px-3 py-2 text-left font-semibold text-rose-600 hover:bg-rose-50">Kosongkan Semua</button>
                 </div>
             </div>
 
             {{-- Share --}}
             <button type="button" @click="showShareModal = true"
-                class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-bold text-[#09090B] hover:bg-zinc-50">
-                <span class="h-2 w-2 rounded-full" :class="isPublic ? 'bg-[#0047FF]' : 'bg-zinc-300'"></span>
+                class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
+                <span class="h-2 w-2 rounded-full" :class="isPublic ? 'bg-emerald-500' : 'bg-slate-300'"></span>
                 <span class="hidden sm:inline">Bagikan</span>
             </button>
 
             @guest
-                <a href="{{ route('register') }}" class="hidden rounded-lg border border-[#0047FF]/30 bg-[#0047FF]/5 px-3 py-1.5 text-xs font-bold text-[#0047FF] lg:inline-flex">
+                <a href="{{ route('register') }}" class="hidden rounded-full bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 lg:inline-flex">
                     Simpan Akun
                 </a>
             @endguest
 
             {{-- PDF Export --}}
             <button type="button" @click="downloadPdf()" :disabled="isExportingPdf"
-                class="inline-flex items-center gap-1.5 rounded-lg bg-[#0047FF] px-4 py-1.5 text-xs font-bold text-white transition hover:bg-[#09090B] disabled:opacity-60">
+                class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-1.5 text-xs font-bold text-white shadow-md shadow-blue-600/20 transition hover:shadow-lg disabled:opacity-60">
                 <span x-text="isExportingPdf ? 'Membuat PDF...' : 'Unduh PDF'"></span>
             </button>
         </div>
     </header>
 
     {{-- Mobile Switcher --}}
-    <div class="flex items-center gap-1 border-b border-[#09090B]/12 bg-white p-1.5 font-mono-tech text-[10px] font-bold uppercase lg:hidden">
+    <div class="flex items-center gap-1.5 border-b border-slate-200 bg-white p-2 text-xs font-bold lg:hidden">
         <button type="button" @click="mobileView = 'editor'; activeTab = 'content'"
-            :class="mobileView === 'editor' && activeTab === 'content' ? 'bg-[#09090B] text-[#C8FF00]' : 'bg-[#F7F7F5] text-zinc-600'"
-            class="flex-1 rounded-sm py-1.5">Konten</button>
+            :class="mobileView === 'editor' && activeTab === 'content' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'"
+            class="flex-1 rounded-full py-2">Isi CV</button>
         <button type="button" @click="mobileView = 'editor'; activeTab = 'design'"
-            :class="mobileView === 'editor' && activeTab === 'design' ? 'bg-[#09090B] text-[#C8FF00]' : 'bg-[#F7F7F5] text-zinc-600'"
-            class="flex-1 rounded-sm py-1.5">Desain</button>
+            :class="mobileView === 'editor' && activeTab === 'design' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'"
+            class="flex-1 rounded-full py-2">Desain</button>
         <button type="button" @click="mobileView = 'preview'"
-            :class="mobileView === 'preview' ? 'bg-[#09090B] text-[#C8FF00]' : 'bg-[#F7F7F5] text-zinc-600'"
-            class="flex-1 rounded-sm py-1.5">Preview</button>
+            :class="mobileView === 'preview' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'"
+            class="flex-1 rounded-full py-2">Lihat A4</button>
     </div>
 
-    {{-- ================= 3-PANE FIGMA-STYLE STUDIO WORKSPACE ================= --}}
+    {{-- ================= 3-PANE SOFT-MODERN WORKSPACE ================= --}}
     <div class="flex min-h-0 flex-1 overflow-hidden">
-        {{-- PANE 1: SLIM CARBON SECTION RAIL (1-click jump, zero accordion scrolling!) --}}
+        {{-- PANE 1: SOFT-WHITE VERTICAL SVG ICON RAIL --}}
         <nav
             :class="mobileView === 'editor' ? 'flex' : 'hidden lg:flex'"
-            class="w-16 shrink-0 flex-col justify-between border-r border-white/10 bg-[#09090B] py-2.5 text-white"
+            class="w-[74px] shrink-0 flex-col justify-between border-r border-slate-200/80 bg-white py-3"
         >
-            <div class="flex flex-col items-center gap-1 overflow-y-auto px-1.5">
+            <div class="flex flex-col items-center gap-1 overflow-y-auto px-2">
                 @foreach ($navSections as $nav)
                     <button
                         type="button"
                         @click="activeTab = 'content'; openSection = '{{ $nav['id'] }}'"
-                        :class="activeTab === 'content' && openSection === '{{ $nav['id'] }}' ? 'bg-[#0047FF] text-white' : 'text-zinc-400 hover:bg-white/10 hover:text-white'"
-                        class="flex w-full flex-col items-center rounded-md py-2 transition"
+                        :class="activeTab === 'content' && openSection === '{{ $nav['id'] }}' ? 'bg-blue-50 text-blue-600 ring-1 ring-blue-200/80' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'"
+                        class="flex w-full flex-col items-center rounded-xl py-2 transition"
                     >
-                        <span class="font-mono-tech text-[10px] font-bold"
-                            :class="activeTab === 'content' && openSection === '{{ $nav['id'] }}' ? 'text-[#C8FF00]' : ''">{{ $nav['num'] }}</span>
-                        <span class="mt-0.5 text-[9px] font-semibold">{{ $nav['label'] }}</span>
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="{{ $nav['icon'] }}" />
+                        </svg>
+                        <span class="mt-1 text-[10px] font-bold">{{ $nav['label'] }}</span>
                     </button>
                 @endforeach
             </div>
 
-            <div class="border-t border-white/10 px-1.5 pt-2">
+            <div class="border-t border-slate-100 px-2 pt-2.5">
                 <button
                     type="button"
                     @click="activeTab = 'design'"
-                    :class="activeTab === 'design' ? 'bg-[#C8FF00] text-[#09090B]' : 'bg-white/5 text-zinc-300 hover:bg-white/15'"
-                    class="flex w-full flex-col items-center rounded-md py-2.5 transition"
+                    :class="activeTab === 'design' ? 'bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/25' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'"
+                    class="flex w-full flex-col items-center rounded-xl py-2.5 transition"
                 >
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
-                    <span class="mt-1 font-mono-tech text-[9px] font-bold uppercase">Desain</span>
+                    <span class="mt-1 text-[10px] font-extrabold">Desain</span>
                 </button>
             </div>
         </nav>
 
-        {{-- PANE 2: FOCUSED SINGLE-SECTION INSPECTOR --}}
+        {{-- PANE 2: CLEAN FOCUSED FORM INSPECTOR --}}
         <aside
             :class="mobileView === 'editor' ? 'flex' : 'hidden lg:flex'"
-            class="min-w-0 flex-1 flex-col border-r border-[#09090B]/12 bg-white lg:w-[400px] lg:flex-none xl:w-[435px]"
+            class="min-w-0 flex-1 flex-col border-r border-slate-200/80 bg-white lg:w-[405px] lg:flex-none xl:w-[440px]"
         >
             <div class="flex-1 overflow-y-auto p-5">
                 <div x-show="activeTab === 'content'">
@@ -214,7 +218,7 @@
             </div>
         </aside>
 
-        {{-- PANE 3: LIVE A4 ARTBOARD + CARBON FLOATING COMMAND DOCK --}}
+        {{-- PANE 3: LIVE A4 PREVIEW STAGE + FLOATING GLASS BAR --}}
         <section
             :class="mobileView === 'preview' ? 'flex' : 'hidden lg:flex'"
             class="editor-canvas-bg relative min-w-0 flex-1 flex-col overflow-hidden"
@@ -222,69 +226,73 @@
             <div class="flex-1 overflow-auto p-6 pb-24 sm:p-10 sm:pb-24">
                 <div class="mx-auto flex flex-col items-center" :style="`min-height: ${Math.round(1123 * zoom + 48)}px;`">
                     <div class="origin-top transition-transform duration-150" :style="`transform: scale(${zoom}); width: 210mm;`">
-                        <div class="mb-2 flex items-center justify-between text-xs font-semibold text-zinc-500">
+                        <div class="mb-2.5 flex items-center justify-between text-xs font-semibold text-slate-500">
                             <span>Pratinjau Kertas A4</span>
-                            <span x-text="templateSlug === 'ats-classic' ? 'Klasik Rapi' : (templateSlug === 'modern-minimal' ? 'Modern Minimalis' : 'Elegan 2 Kolom')"></span>
+                            <span class="rounded-full bg-white/80 px-3 py-0.5 text-[11px] font-bold text-slate-700 shadow-2xs"
+                                x-text="templateSlug === 'ats-classic' ? 'Klasik Rapi' : (templateSlug === 'modern-minimal' ? 'Modern Minimalis' : 'Elegan 2 Kolom')"></span>
                         </div>
-                        <div class="shadow-2xl shadow-black/20 ring-1 ring-[#09090B]/15">
+                        <div class="rounded-sm shadow-[0_24px_60px_-15px_rgba(15,23,42,0.22)] ring-1 ring-slate-900/5">
                             @include('editor.live-preview')
                         </div>
                     </div>
                 </div>
             </div>
 
-            {{-- Floating Preview Bar --}}
-            <div class="pointer-events-auto absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-xl bg-[#09090B] px-3 py-1.5 text-xs font-bold text-white shadow-2xl ring-1 ring-white/15">
-                <button type="button" @click="zoom = Math.max(0.45, +(zoom - 0.1).toFixed(2))" class="flex h-7 w-7 items-center justify-center rounded-lg hover:bg-white/15">−</button>
+            {{-- Sleek Deep-Navy Floating Preview Pill --}}
+            <div class="pointer-events-auto absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-full bg-slate-900/95 px-3 py-2 text-xs font-bold text-white shadow-2xl backdrop-blur-md ring-1 ring-white/15">
+                <button type="button" @click="zoom = Math.max(0.45, +(zoom - 0.1).toFixed(2))" class="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white/15">−</button>
                 <span class="w-11 text-center text-xs" x-text="Math.round(zoom * 100) + '%'"></span>
-                <button type="button" @click="zoom = Math.min(1.25, +(zoom + 0.1).toFixed(2))" class="flex h-7 w-7 items-center justify-center rounded-lg hover:bg-white/15">+</button>
-                <button type="button" @click="autoFitZoom()" class="rounded-lg px-2.5 py-1 text-[11px] text-zinc-300 hover:bg-white/15 hover:text-white">Pas Layar</button>
+                <button type="button" @click="zoom = Math.min(1.25, +(zoom + 0.1).toFixed(2))" class="flex h-7 w-7 items-center justify-center rounded-full hover:bg-white/15">+</button>
+                <button type="button" @click="autoFitZoom()" class="rounded-full px-2.5 py-1 text-[11px] text-slate-300 hover:bg-white/15 hover:text-white">Pas Layar</button>
                 <span class="mx-1 h-4 w-px bg-white/15"></span>
-                <button type="button" @click="language = language === 'id' ? 'en' : 'id'; markDirty()" class="rounded-lg bg-white/10 px-2.5 py-1 text-[11px] text-[#C8FF00] hover:bg-white/20" x-text="language === 'id' ? 'ID' : 'EN'" title="Ganti bahasa judul CV"></button>
-                <button type="button" @click="downloadPdf()" :disabled="isExportingPdf" class="ml-1 rounded-lg bg-[#0047FF] px-3.5 py-1 text-[11px] font-bold text-white hover:bg-[#1e5bff] disabled:opacity-60">Unduh PDF</button>
+                <button type="button" @click="language = language === 'id' ? 'en' : 'id'; markDirty()" class="rounded-full bg-white/10 px-2.5 py-1 text-[11px] text-sky-300 hover:bg-white/20" x-text="language === 'id' ? 'ID' : 'EN'" title="Ganti bahasa judul CV"></button>
+                <button type="button" @click="downloadPdf()" :disabled="isExportingPdf" class="ml-1 rounded-full bg-blue-600 px-4 py-1.5 text-[11px] font-bold text-white hover:bg-blue-500 disabled:opacity-60">Unduh PDF</button>
             </div>
         </section>
     </div>
 
     {{-- Share Modal --}}
-    <div x-show="showShareModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
-        <div @click.outside="showShareModal = false" class="w-full max-w-md rounded-lg border border-[#09090B]/20 bg-white p-6 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-zinc-100 pb-3.5">
-                <h2 class="font-display text-xl font-extrabold text-[#09090B]">Bagikan CV</h2>
-                <button type="button" @click="showShareModal = false" class="rounded px-2 py-0.5 text-sm font-bold text-zinc-400 hover:bg-zinc-100">&times;</button>
+    <div x-show="showShareModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+        <div @click.outside="showShareModal = false" class="w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <h2 class="text-xl font-extrabold text-slate-900">Bagikan CV Online</h2>
+                <button type="button" @click="showShareModal = false" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">&times;</button>
             </div>
 
-            <div class="mt-4 space-y-4">
-                <label class="flex cursor-pointer items-center justify-between rounded-md border border-[#09090B]/12 bg-[#F7F7F5] p-3">
-                    <span class="text-xs font-bold text-[#09090B]">Aktifkan Link Publik</span>
-                    <input type="checkbox" x-model="isPublic" @change="saveNow(false)" class="h-4 w-4 rounded border-zinc-300 text-[#0047FF]">
+            <div class="mt-5 space-y-4">
+                <label class="flex cursor-pointer items-center justify-between rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                    <div>
+                        <div class="text-xs font-bold text-slate-900">Aktifkan Tautan Publik</div>
+                        <div class="text-[11px] text-slate-500">Bisa langsung dibuka & diunduh lewat browser</div>
+                    </div>
+                    <input type="checkbox" x-model="isPublic" @change="saveNow(false)" class="h-4 w-4 rounded border-slate-300 text-blue-600">
                 </label>
 
-                <div class="flex items-center overflow-hidden rounded-md border border-[#09090B]/15 bg-[#F7F7F5] focus-within:border-[#0047FF] focus-within:bg-white">
-                    <span class="bg-zinc-100 px-3 py-2 font-mono-tech text-xs text-zinc-500">/cv/</span>
-                    <input type="text" x-model="slug" @change="saveNow(false)" class="w-full bg-transparent px-2.5 py-2 font-mono-tech text-xs font-bold text-[#09090B] outline-none">
+                <div class="flex items-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 focus-within:border-blue-500 focus-within:bg-white">
+                    <span class="bg-slate-100 px-3.5 py-2.5 text-xs font-semibold text-slate-500">/cv/</span>
+                    <input type="text" x-model="slug" @change="saveNow(false)" class="w-full bg-transparent px-3 py-2.5 text-xs font-bold text-slate-900 outline-none">
                 </div>
 
-                <div x-show="isPublic" class="rounded-xl bg-[#09090B] p-3.5 text-white">
+                <div x-show="isPublic" class="rounded-2xl bg-blue-50 p-4">
                     <div class="flex items-center gap-2">
-                        <input type="text" readonly :value="publicUrl" class="w-full rounded-lg bg-white/10 px-3 py-1.5 text-xs text-white outline-none">
-                        <button type="button" @click="copyPublicLink()" class="shrink-0 rounded-lg bg-[#C8FF00] px-3.5 py-1.5 text-xs font-bold text-[#09090B]" x-text="copiedPublicUrl ? 'Tersalin!' : 'Salin'"></button>
+                        <input type="text" readonly :value="publicUrl" class="w-full rounded-xl border border-blue-200 bg-white px-3 py-2 text-xs text-slate-700 outline-none">
+                        <button type="button" @click="copyPublicLink()" class="shrink-0 rounded-full bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700" x-text="copiedPublicUrl ? 'Tersalin!' : 'Salin'"></button>
                     </div>
-                    <a :href="publicUrl" target="_blank" class="mt-2 inline-block text-xs font-bold text-[#C8FF00] hover:underline">Buka Halaman CV →</a>
+                    <a :href="publicUrl" target="_blank" class="mt-2.5 inline-block text-xs font-bold text-blue-700 hover:underline">Buka Halaman CV →</a>
                 </div>
             </div>
 
-            <div class="mt-5 flex justify-end">
-                <button type="button" @click="showShareModal = false" class="rounded-md bg-[#09090B] px-5 py-2 font-mono-tech text-[10px] font-bold uppercase text-white hover:bg-[#0047FF]">Selesai</button>
+            <div class="mt-6 flex justify-end">
+                <button type="button" @click="showShareModal = false" class="rounded-full bg-slate-900 px-6 py-2.5 text-xs font-bold text-white hover:bg-blue-600">Selesai</button>
             </div>
         </div>
     </div>
 
     {{-- Toast --}}
     <div x-show="toastMessage" x-cloak x-transition
-        :class="toastType === 'error' ? 'bg-rose-600 text-white' : 'bg-[#09090B] text-white'"
-        class="fixed bottom-5 left-20 z-50 flex items-center gap-2 rounded-md px-4 py-2 font-mono-tech text-[11px] font-bold shadow-2xl ring-1 ring-white/15">
-        <span class="h-1.5 w-1.5 rounded-full" :class="toastType === 'error' ? 'bg-white' : 'bg-[#C8FF00]'"></span>
+        :class="toastType === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white'"
+        class="fixed bottom-5 left-24 z-50 flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold shadow-2xl">
+        <span class="h-2 w-2 rounded-full" :class="toastType === 'error' ? 'bg-white' : 'bg-emerald-400'"></span>
         <span x-text="toastMessage"></span>
     </div>
 </div>

@@ -1,62 +1,59 @@
 @extends('layouts.app')
 
-@section('title', 'Workspace — CV KITA')
+@section('title', 'CV Saya — CV Kita')
 
 @section('content')
-<div x-data="{ showCreateModal: false }" class="min-h-[calc(100vh-8rem)] bg-[#F7F7F5]">
-    {{-- Slim Carbon Workspace Top Bar --}}
-    <div class="carbon-grid-bg border-b border-white/10 text-white">
-        <div class="mx-auto flex max-w-[1440px] flex-col justify-between gap-4 px-4 py-7 sm:px-6 md:flex-row md:items-center lg:px-8">
+<div x-data="{ showCreateModal: false }" class="min-h-[calc(100vh-8rem)] bg-[#F8FAFC] py-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {{-- Luminous Gradient Greeting Banner --}}
+        <div class="flex flex-col justify-between gap-6 rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-blue-700 p-7 text-white shadow-xl shadow-blue-600/20 md:flex-row md:items-center sm:p-9">
             <div class="flex items-center gap-4">
-                <div class="flex h-11 w-11 items-center justify-center rounded-md bg-[#0047FF] font-display text-lg font-extrabold text-white">
+                <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-xl font-extrabold text-white ring-1 ring-white/25 backdrop-blur-xs">
                     {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                 </div>
                 <div>
-                    <div class="text-xs font-semibold text-[#C8FF00]">Halo, selamat datang · {{ $resumes->count() }} CV tersimpan</div>
-                    <h1 class="font-display text-2xl font-extrabold tracking-tight">{{ auth()->user()->name }}</h1>
+                    <div class="text-xs font-semibold text-blue-100">Halo, selamat datang kembali · {{ $resumes->count() }} CV tersimpan</div>
+                    <h1 class="mt-0.5 text-2xl font-extrabold tracking-tight sm:text-3xl">{{ auth()->user()->name }}</h1>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5">
                 <form method="GET" action="{{ route('dashboard') }}" class="relative">
-                    <input type="text" name="q" value="{{ $search }}" placeholder="Cari CV..."
-                        class="w-44 rounded-md border border-white/15 bg-white/5 py-2 pl-8 pr-3 text-xs text-white placeholder-zinc-400 outline-none focus:border-[#C8FF00] sm:w-56">
-                    <svg class="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <input type="text" name="q" value="{{ $search }}" placeholder="Cari CV kamu..."
+                        class="w-48 rounded-full border border-white/25 bg-white/15 py-2.5 pl-9 pr-4 text-xs font-medium text-white placeholder-blue-100/80 outline-none backdrop-blur-xs focus:bg-white/25 sm:w-56">
+                    <svg class="pointer-events-none absolute left-3 top-3 h-3.5 w-3.5 text-blue-100" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                 </form>
 
-                <button @click="showCreateModal = true" class="inline-flex items-center gap-1.5 rounded-md bg-[#0047FF] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition hover:bg-[#C8FF00] hover:text-[#09090B]">
-                    + Buat CV
+                <button @click="showCreateModal = true" class="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-extrabold text-blue-700 shadow-md transition hover:-translate-y-0.5 hover:bg-blue-50">
+                    + Buat CV Baru
                 </button>
             </div>
         </div>
-    </div>
 
-    {{-- Visual CV Cards Grid --}}
-    <div class="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {{-- Ghost Create Card (Figma/Framer style) --}}
+        {{-- Visual CV Cards Grid --}}
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {{-- Ghost Create Card --}}
             <button type="button" @click="showCreateModal = true"
-                class="group flex min-h-[340px] flex-col items-center justify-center rounded-lg border-2 border-dashed border-[#09090B]/20 bg-white/60 p-6 text-center transition hover:border-[#0047FF] hover:bg-white">
-                <span class="flex h-12 w-12 items-center justify-center rounded-md bg-[#09090B] text-xl font-bold text-[#C8FF00] transition group-hover:scale-105 group-hover:bg-[#0047FF] group-hover:text-white">+</span>
-                <span class="font-display mt-4 text-base font-extrabold text-[#09090B]">Buat CV Baru</span>
-                <span class="mt-1 text-xs font-medium text-zinc-400">Ukuran A4 · Gratis PDF</span>
+                class="group flex min-h-[345px] flex-col items-center justify-center rounded-3xl border-2 border-dashed border-slate-300/90 bg-white/70 p-6 text-center transition hover:-translate-y-1 hover:border-blue-400 hover:bg-white hover:shadow-xl hover:shadow-blue-900/5">
+                <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-2xl font-bold text-blue-600 transition group-hover:scale-105 group-hover:bg-blue-600 group-hover:text-white">+</span>
+                <span class="mt-4 text-base font-extrabold text-slate-900">Buat CV Baru</span>
+                <span class="mt-1 text-xs font-medium text-slate-400">Kertas A4 · Gratis PDF</span>
             </button>
 
             @foreach ($resumes as $resume)
                 @php
                     $tpl = $templates->get($resume->template_slug);
-                    $accent = $resume->theme_config['accentColor'] ?? '#09090B';
+                    $accent = $resume->theme_config['accentColor'] ?? '#2563EB';
                     $p = $resume->content['personal'] ?? [];
                     $firstExp = $resume->content['experiences'][0] ?? null;
                     $firstSkills = $resume->content['skills'][0]['items'] ?? '';
                 @endphp
-                <div class="group flex flex-col overflow-hidden rounded-lg border border-[#09090B]/12 bg-white shadow-xs transition hover:-translate-y-0.5 hover:border-[#09090B]/35 hover:shadow-xl">
+                <div class="group flex flex-col overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-xs transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-200/70">
                     {{-- Real Live Mini A4 Thumbnail Stage --}}
-                    <div class="swiss-drafting-bg relative flex h-56 items-stretch justify-center overflow-hidden border-b border-[#09090B]/10 p-4">
-                        {{-- Mini Paper --}}
-                        <div class="flex w-44 overflow-hidden rounded-[2px] bg-white shadow-lg ring-1 ring-[#09090B]/15 transition duration-200 group-hover:scale-[1.03]">
+                    <div class="soft-stage-bg relative flex h-56 items-stretch justify-center overflow-hidden border-b border-slate-100 p-4">
+                        <div class="flex w-44 overflow-hidden rounded-md bg-white shadow-md ring-1 ring-slate-900/5 transition duration-200 group-hover:scale-[1.03]">
                             @if ($resume->template_slug === 'two-column')
                                 <div class="grid w-full grid-cols-12 text-[6.5px] leading-snug">
                                     <div class="col-span-4 p-2 text-white" style="background-color: {{ $accent }}">
@@ -69,12 +66,12 @@
                                     <div class="col-span-8 p-2.5 space-y-1.5">
                                         @if (!empty($resume->content['summary']))
                                             <div class="border-b pb-0.5 font-bold uppercase text-[6px]" style="color: {{ $accent }}; border-color: {{ $accent }}">Profil</div>
-                                            <p class="text-zinc-500 line-clamp-3">{{ $resume->content['summary'] }}</p>
+                                            <p class="text-slate-500 line-clamp-3">{{ $resume->content['summary'] }}</p>
                                         @endif
                                         @if ($firstExp)
                                             <div class="border-b pb-0.5 font-bold uppercase text-[6px]" style="color: {{ $accent }}; border-color: {{ $accent }}">Pengalaman</div>
-                                            <div class="font-bold text-[#09090B] line-clamp-1">{{ $firstExp['role'] ?? '' }}</div>
-                                            <div class="text-zinc-500 line-clamp-1">{{ $firstExp['company'] ?? '' }}</div>
+                                            <div class="font-bold text-slate-900 line-clamp-1">{{ $firstExp['role'] ?? '' }}</div>
+                                            <div class="text-slate-500 line-clamp-1">{{ $firstExp['company'] ?? '' }}</div>
                                         @endif
                                     </div>
                                 </div>
@@ -82,18 +79,18 @@
                                 <div class="w-full text-[6.5px] leading-snug">
                                     <div class="h-1.5 w-full" style="background-color: {{ $accent }}"></div>
                                     <div class="p-2.5 space-y-1.5">
-                                        <div class="border-b border-zinc-100 pb-1.5">
-                                            <div class="text-[8.5px] font-extrabold text-[#09090B] line-clamp-1">{{ $p['fullName'] ?: 'Nama Lengkap' }}</div>
+                                        <div class="border-b border-slate-100 pb-1.5">
+                                            <div class="text-[8.5px] font-extrabold text-slate-900 line-clamp-1">{{ $p['fullName'] ?: 'Nama Lengkap' }}</div>
                                             <div class="font-bold line-clamp-1" style="color: {{ $accent }}">{{ $p['jobTitle'] ?? '' }}</div>
                                         </div>
                                         @if ($firstExp)
-                                            <div class="border-l-2 border-zinc-200 pl-1.5">
-                                                <div class="font-bold text-[#09090B] line-clamp-1">{{ $firstExp['role'] ?? '' }}</div>
-                                                <div class="text-zinc-500 line-clamp-1">{{ $firstExp['company'] ?? '' }}</div>
+                                            <div class="border-l-2 border-slate-200 pl-1.5">
+                                                <div class="font-bold text-slate-900 line-clamp-1">{{ $firstExp['role'] ?? '' }}</div>
+                                                <div class="text-slate-500 line-clamp-1">{{ $firstExp['company'] ?? '' }}</div>
                                             </div>
                                         @endif
                                         @if ($firstSkills)
-                                            <div class="pt-0.5 text-[5.5px] text-zinc-500 line-clamp-2">{{ $firstSkills }}</div>
+                                            <div class="pt-0.5 text-[5.5px] text-slate-500 line-clamp-2">{{ $firstSkills }}</div>
                                         @endif
                                     </div>
                                 </div>
@@ -101,67 +98,66 @@
                                 <div class="w-full p-2.5 text-[6.5px] leading-snug space-y-1.5">
                                     <div class="border-b-2 pb-1.5" style="border-color: {{ $accent }}">
                                         <div class="text-[8.5px] font-extrabold line-clamp-1" style="color: {{ $accent }}">{{ $p['fullName'] ?: 'Nama Lengkap' }}</div>
-                                        <div class="text-zinc-500 line-clamp-1">{{ $p['jobTitle'] ?? '' }}</div>
+                                        <div class="text-slate-500 line-clamp-1">{{ $p['jobTitle'] ?? '' }}</div>
                                     </div>
                                     @if (!empty($resume->content['summary']))
-                                        <p class="text-zinc-500 line-clamp-3">{{ $resume->content['summary'] }}</p>
+                                        <p class="text-slate-500 line-clamp-3">{{ $resume->content['summary'] }}</p>
                                     @endif
                                     @if ($firstExp)
                                         <div>
-                                            <div class="border-b border-zinc-200 font-bold uppercase text-[6px]" style="color: {{ $accent }}">Pengalaman</div>
-                                            <div class="mt-0.5 font-bold text-[#09090B] line-clamp-1">{{ $firstExp['role'] ?? '' }}</div>
-                                            <div class="text-zinc-500 line-clamp-1">{{ $firstExp['company'] ?? '' }}</div>
+                                            <div class="border-b border-slate-200 font-bold uppercase text-[6px]" style="color: {{ $accent }}">Pengalaman</div>
+                                            <div class="mt-0.5 font-bold text-slate-900 line-clamp-1">{{ $firstExp['role'] ?? '' }}</div>
+                                            <div class="text-slate-500 line-clamp-1">{{ $firstExp['company'] ?? '' }}</div>
                                         </div>
                                     @endif
                                 </div>
                             @endif
                         </div>
 
-                        {{-- Hover Quick Overlay --}}
-                        <div class="absolute inset-0 flex items-center justify-center gap-2 bg-[#09090B]/70 opacity-0 backdrop-blur-[1px] transition group-hover:opacity-100">
-                            <a href="{{ route('resumes.edit', $resume) }}" class="rounded-md bg-[#C8FF00] px-3.5 py-2 font-mono-tech text-[11px] font-bold uppercase text-[#09090B] hover:bg-white">
-                                Edit ↗
+                        {{-- Hover Overlay --}}
+                        <div class="absolute inset-0 flex items-center justify-center gap-2 bg-slate-900/55 opacity-0 backdrop-blur-[2px] transition group-hover:opacity-100">
+                            <a href="{{ route('resumes.edit', $resume) }}" class="rounded-full bg-white px-4 py-2 text-xs font-extrabold text-slate-900 shadow-md hover:bg-blue-600 hover:text-white">
+                                Edit CV
                             </a>
-                            <a href="{{ route('resumes.export.pdf', $resume) }}" class="rounded-md bg-white/15 px-3 py-2 font-mono-tech text-[11px] font-bold uppercase text-white ring-1 ring-white/25 hover:bg-white/25">
+                            <a href="{{ route('resumes.export.pdf', $resume) }}" class="rounded-full bg-white/20 px-3.5 py-2 text-xs font-bold text-white ring-1 ring-white/40 backdrop-blur-xs hover:bg-white/30">
                                 PDF
                             </a>
                         </div>
 
-                        {{-- Status Pill --}}
                         @if ($resume->is_public)
                             <a href="{{ route('public.resume.show', $resume->slug) }}" target="_blank"
-                               class="absolute right-2.5 top-2.5 rounded-full bg-[#09090B] px-2.5 py-0.5 text-[10px] font-bold text-[#C8FF00]">
-                                Publik · {{ $resume->views_count }}x dilihat
+                               class="absolute right-3 top-3 rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-bold text-white shadow-sm">
+                                Publik · {{ $resume->views_count }}x
                             </a>
                         @endif
                     </div>
 
-                    {{-- Clean Card Footer --}}
+                    {{-- Footer --}}
                     <div class="flex flex-1 flex-col justify-between p-4">
                         <div>
                             <div class="flex items-center justify-between gap-2">
-                                <h2 class="font-display text-sm font-extrabold text-[#09090B] line-clamp-1">
-                                    <a href="{{ route('resumes.edit', $resume) }}" class="hover:text-[#0047FF]">{{ $resume->title }}</a>
+                                <h2 class="text-sm font-extrabold text-slate-900 line-clamp-1">
+                                    <a href="{{ route('resumes.edit', $resume) }}" class="hover:text-blue-600">{{ $resume->title }}</a>
                                 </h2>
-                                <span class="h-2.5 w-2.5 shrink-0 rounded-xs" style="background-color: {{ $accent }}"></span>
+                                <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: {{ $accent }}"></span>
                             </div>
-                            <div class="mt-1 flex items-center justify-between text-[11px] text-zinc-400">
+                            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-400">
                                 <span>{{ $tpl?->name ?? $resume->template_slug }}</span>
                                 <span>{{ $resume->updated_at->diffForHumans(null, true) }}</span>
                             </div>
                         </div>
 
-                        <div class="mt-3.5 flex items-center justify-between border-t border-zinc-100 pt-3">
-                            <a href="{{ route('resumes.edit', $resume) }}" class="text-xs font-bold text-[#0047FF] hover:underline">Edit CV →</a>
-                            <div class="flex items-center gap-1.5">
+                        <div class="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-3">
+                            <a href="{{ route('resumes.edit', $resume) }}" class="text-xs font-bold text-blue-600 hover:underline">Edit CV →</a>
+                            <div class="flex items-center gap-1">
                                 <form method="POST" action="{{ route('resumes.duplicate', $resume) }}">
                                     @csrf
-                                    <button type="submit" title="Duplikasi" class="rounded px-2 py-1 font-mono-tech text-[10px] font-bold uppercase text-zinc-500 hover:bg-zinc-100 hover:text-[#09090B]">Salin</button>
+                                    <button type="submit" class="rounded-full px-2.5 py-1 text-[11px] font-semibold text-slate-500 hover:bg-slate-100 hover:text-slate-900">Salin</button>
                                 </form>
                                 <form method="POST" action="{{ route('resumes.destroy', $resume) }}" onsubmit="return confirm('Hapus CV ini?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" title="Hapus" class="rounded px-2 py-1 font-mono-tech text-[10px] font-bold uppercase text-rose-500 hover:bg-rose-50">Hapus</button>
+                                    <button type="submit" class="rounded-full px-2.5 py-1 text-[11px] font-semibold text-rose-500 hover:bg-rose-50">Hapus</button>
                                 </form>
                             </div>
                         </div>
@@ -172,44 +168,44 @@
     </div>
 
     {{-- Create Modal --}}
-    <div x-show="showCreateModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs">
-        <div @click.outside="showCreateModal = false" class="w-full max-w-md rounded-lg border border-[#09090B]/20 bg-white p-6 shadow-2xl">
-            <div class="flex items-center justify-between border-b border-zinc-100 pb-3.5">
-                <h2 class="font-display text-xl font-extrabold text-[#09090B]">Dokumen Baru</h2>
-                <button @click="showCreateModal = false" class="rounded px-2 py-0.5 text-sm font-bold text-zinc-400 hover:bg-zinc-100">&times;</button>
+    <div x-show="showCreateModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs">
+        <div @click.outside="showCreateModal = false" class="w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <h2 class="text-xl font-extrabold text-slate-900">Buat CV Baru</h2>
+                <button @click="showCreateModal = false" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">&times;</button>
             </div>
 
-            <form method="POST" action="{{ route('resumes.store') }}" class="mt-4 space-y-4">
+            <form method="POST" action="{{ route('resumes.store') }}" class="mt-5 space-y-4">
                 @csrf
                 <div>
-                    <label class="mb-1 block text-xs font-bold text-zinc-600">Judul CV</label>
+                    <label class="mb-1.5 block text-xs font-bold text-slate-700">Judul CV</label>
                     <input type="text" name="title" placeholder="Contoh: CV Lamaran Kerja 2027" required
-                        class="w-full rounded-md border border-[#09090B]/15 bg-[#F7F7F5] px-3 py-2.5 text-sm outline-none focus:border-[#0047FF] focus:bg-white">
+                        class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100">
                 </div>
 
                 <div>
-                    <label class="mb-1 block font-mono-tech text-[10px] font-bold uppercase text-zinc-500">Template</label>
-                    <select name="template_slug" class="w-full rounded-md border border-[#09090B]/15 bg-[#F7F7F5] px-3 py-2.5 text-sm font-semibold outline-none focus:border-[#0047FF] focus:bg-white">
+                    <label class="mb-1.5 block text-xs font-bold text-slate-700">Pilih Gaya CV</label>
+                    <select name="template_slug" class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold outline-none focus:border-blue-500 focus:bg-white">
                         @foreach ($templates as $tpl)
                             <option value="{{ $tpl->slug }}">{{ $tpl->name }}</option>
                         @endforeach
                     </select>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2">
-                    <label class="flex cursor-pointer items-center gap-2 rounded-md border border-[#09090B]/15 p-2.5 text-xs font-bold has-[:checked]:border-[#0047FF] has-[:checked]:bg-[#0047FF]/5">
-                        <input type="radio" name="mode" value="sample" checked class="text-[#0047FF]">
-                        Isi Contoh
+                <div class="grid grid-cols-2 gap-2.5">
+                    <label class="flex cursor-pointer items-center gap-2 rounded-2xl border border-slate-200 p-3 text-xs font-bold text-slate-700 has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50">
+                        <input type="radio" name="mode" value="sample" checked class="text-blue-600">
+                        Isi Contoh Siap Edit
                     </label>
-                    <label class="flex cursor-pointer items-center gap-2 rounded-md border border-[#09090B]/15 p-2.5 text-xs font-bold has-[:checked]:border-[#0047FF] has-[:checked]:bg-[#0047FF]/5">
-                        <input type="radio" name="mode" value="blank" class="text-[#0047FF]">
-                        Kosong
+                    <label class="flex cursor-pointer items-center gap-2 rounded-2xl border border-slate-200 p-3 text-xs font-bold text-slate-700 has-[:checked]:border-blue-500 has-[:checked]:bg-blue-50">
+                        <input type="radio" name="mode" value="blank" class="text-blue-600">
+                        Mulai Kosong
                     </label>
                 </div>
 
                 <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" @click="showCreateModal = false" class="rounded-md border border-zinc-200 px-4 py-2 text-xs font-bold text-zinc-600">Batal</button>
-                    <button type="submit" class="rounded-md bg-[#0047FF] px-5 py-2 text-xs font-bold uppercase text-white hover:bg-[#09090B]">Buat ↗</button>
+                    <button type="button" @click="showCreateModal = false" class="rounded-full bg-slate-100 px-5 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-200">Batal</button>
+                    <button type="submit" class="rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-2.5 text-xs font-bold text-white shadow-md">Lanjut Edit →</button>
                 </div>
             </form>
         </div>

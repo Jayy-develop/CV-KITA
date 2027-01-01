@@ -12,7 +12,7 @@
                     {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                 </div>
                 <div>
-                    <div class="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[#C8FF00]">WORKSPACE · {{ str_pad((string) $resumes->count(), 2, '0', STR_PAD_LEFT) }} CV</div>
+                    <div class="text-xs font-semibold text-[#C8FF00]">Halo, selamat datang · {{ $resumes->count() }} CV tersimpan</div>
                     <h1 class="font-display text-2xl font-extrabold tracking-tight">{{ auth()->user()->name }}</h1>
                 </div>
             </div>
@@ -40,8 +40,8 @@
             <button type="button" @click="showCreateModal = true"
                 class="group flex min-h-[340px] flex-col items-center justify-center rounded-lg border-2 border-dashed border-[#09090B]/20 bg-white/60 p-6 text-center transition hover:border-[#0047FF] hover:bg-white">
                 <span class="flex h-12 w-12 items-center justify-center rounded-md bg-[#09090B] text-xl font-bold text-[#C8FF00] transition group-hover:scale-105 group-hover:bg-[#0047FF] group-hover:text-white">+</span>
-                <span class="font-display mt-4 text-base font-extrabold text-[#09090B]">Dokumen Baru</span>
-                <span class="mt-1 font-mono-tech text-[10px] uppercase tracking-wider text-zinc-400">A4 · ATS READY</span>
+                <span class="font-display mt-4 text-base font-extrabold text-[#09090B]">Buat CV Baru</span>
+                <span class="mt-1 text-xs font-medium text-zinc-400">Ukuran A4 · Gratis PDF</span>
             </button>
 
             @foreach ($resumes as $resume)
@@ -152,7 +152,7 @@
                         </div>
 
                         <div class="mt-3.5 flex items-center justify-between border-t border-zinc-100 pt-3">
-                            <a href="{{ route('resumes.edit', $resume) }}" class="font-mono-tech text-[11px] font-bold uppercase text-[#0047FF] hover:underline">Buka Studio ↗</a>
+                            <a href="{{ route('resumes.edit', $resume) }}" class="text-xs font-bold text-[#0047FF] hover:underline">Edit CV →</a>
                             <div class="flex items-center gap-1.5">
                                 <form method="POST" action="{{ route('resumes.duplicate', $resume) }}">
                                     @csrf

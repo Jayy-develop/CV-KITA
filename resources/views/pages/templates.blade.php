@@ -19,10 +19,10 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <div class="inline-flex items-center rounded-md border border-[#09090B]/15 bg-[#F7F7F5] p-1 font-mono-tech text-[10px] font-bold uppercase">
-                    <button type="button" @click="preset = 'engineer'" :class="preset === 'engineer' ? 'bg-[#09090B] text-white' : 'text-zinc-600'" class="rounded-sm px-2.5 py-1 transition">Engineer</button>
-                    <button type="button" @click="preset = 'designer'" :class="preset === 'designer' ? 'bg-[#09090B] text-white' : 'text-zinc-600'" class="rounded-sm px-2.5 py-1 transition">Designer</button>
-                    <button type="button" @click="preset = 'freshgrad'" :class="preset === 'freshgrad' ? 'bg-[#09090B] text-white' : 'text-zinc-600'" class="rounded-sm px-2.5 py-1 transition">Fresh Grad</button>
+                <div class="inline-flex items-center rounded-xl border border-zinc-200 bg-[#F8F9FB] p-1 text-xs font-bold">
+                    <button type="button" @click="preset = 'freshgrad'" :class="preset === 'freshgrad' ? 'bg-[#09090B] text-white' : 'text-zinc-600'" class="rounded-lg px-3 py-1.5 transition">Baru Lulus</button>
+                    <button type="button" @click="preset = 'engineer'" :class="preset === 'engineer' ? 'bg-[#09090B] text-white' : 'text-zinc-600'" class="rounded-lg px-3 py-1.5 transition">Karyawan</button>
+                    <button type="button" @click="preset = 'designer'" :class="preset === 'designer' ? 'bg-[#09090B] text-white' : 'text-zinc-600'" class="rounded-lg px-3 py-1.5 transition">Kreatif</button>
                 </div>
 
                 <input type="text" x-model="query" placeholder="Cari..."
@@ -122,12 +122,12 @@
 
                         <div class="grid grid-cols-2 gap-2">
                             <a :href="`{{ route('resumes.quick-start') }}?template={{ $tpl->slug }}&color=${encodeURIComponent(accent)}&preset=${preset}`"
-                                class="rounded-md bg-[#09090B] py-2.5 text-center font-mono-tech text-[11px] font-bold uppercase text-white transition hover:bg-[#0047FF]">
-                                Pakai ↗
+                                class="rounded-xl bg-[#0047FF] py-2.5 text-center text-xs font-bold text-white transition hover:bg-[#09090B]">
+                                Pakai Contoh
                             </a>
                             <a :href="`{{ route('resumes.quick-start') }}?template={{ $tpl->slug }}&color=${encodeURIComponent(accent)}&blank=1`"
-                                class="rounded-md border border-[#09090B]/15 bg-white py-2.5 text-center font-mono-tech text-[11px] font-bold uppercase text-[#09090B] transition hover:border-[#09090B]">
-                                Kosong
+                                class="rounded-xl border border-zinc-200 bg-white py-2.5 text-center text-xs font-bold text-[#09090B] transition hover:bg-zinc-50">
+                                Mulai Kosong
                             </a>
                         </div>
                     </div>

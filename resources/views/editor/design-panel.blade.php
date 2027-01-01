@@ -24,9 +24,9 @@
 
     {{-- Ink Accent --}}
     <div>
-        <div class="mb-2 flex items-center justify-between font-mono-tech text-[10px] font-bold uppercase tracking-widest text-zinc-400">
-            <span>INK ACCENT</span>
-            <span class="text-[#09090B]" x-text="theme.accentColor"></span>
+        <div class="mb-2 flex items-center justify-between text-xs font-bold text-zinc-500">
+            <span>Warna Aksen</span>
+            <span class="font-mono-tech text-[11px] text-[#09090B]" x-text="theme.accentColor"></span>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <button type="button" @click="theme.accentColor = '#09090b'; markDirty()"
@@ -62,10 +62,10 @@
             </select>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5 font-mono-tech">
-            <button type="button" @click="theme.fontSize = 'small'; markDirty()" :class="theme.fontSize === 'small' ? 'bg-[#09090B] text-[#C8FF00]' : 'bg-[#F7F7F5] text-zinc-600'" class="rounded-sm py-2 text-[10px] font-bold">A · S</button>
-            <button type="button" @click="theme.fontSize = 'normal'; markDirty()" :class="theme.fontSize === 'normal' ? 'bg-[#09090B] text-[#C8FF00]' : 'bg-[#F7F7F5] text-zinc-600'" class="rounded-sm py-2 text-[10px] font-bold">A · M</button>
-            <button type="button" @click="theme.fontSize = 'large'; markDirty()" :class="theme.fontSize === 'large' ? 'bg-[#09090B] text-[#C8FF00]' : 'bg-[#F7F7F5] text-zinc-600'" class="rounded-sm py-2 text-[10px] font-bold">A · L</button>
+        <div class="grid grid-cols-3 gap-1.5 text-xs">
+            <button type="button" @click="theme.fontSize = 'small'; markDirty()" :class="theme.fontSize === 'small' ? 'bg-[#09090B] text-[#C8FF00]' : 'bg-[#F7F7F5] text-zinc-600'" class="rounded-lg py-2 font-bold">Kecil</button>
+            <button type="button" @click="theme.fontSize = 'normal'; markDirty()" :class="theme.fontSize === 'normal' ? 'bg-[#09090B] text-[#C8FF00]' : 'bg-[#F7F7F5] text-zinc-600'" class="rounded-lg py-2 font-bold">Sedang</button>
+            <button type="button" @click="theme.fontSize = 'large'; markDirty()" :class="theme.fontSize === 'large' ? 'bg-[#09090B] text-[#C8FF00]' : 'bg-[#F7F7F5] text-zinc-600'" class="rounded-lg py-2 font-bold">Besar</button>
         </div>
 
         <div class="grid grid-cols-2 gap-2">
@@ -108,8 +108,8 @@
                         <button type="button" @click="moveSection(idx, 1)" :disabled="idx === sectionOrder.length - 1" class="rounded p-1 text-zinc-500 hover:bg-white disabled:opacity-30">↓</button>
                         <button type="button" @click="sec.visible = !sec.visible; markDirty()"
                             :class="sec.visible ? 'bg-[#09090B] text-[#C8FF00]' : 'bg-white text-zinc-400 border border-zinc-200'"
-                            class="ml-1 rounded-xs px-2 py-0.5 font-mono-tech text-[9px] font-bold uppercase"
-                            x-text="sec.visible ? 'ON' : 'OFF'"></button>
+                            class="ml-1 rounded-md px-2 py-0.5 text-[10px] font-bold"
+                            x-text="sec.visible ? 'Tampil' : 'Sembunyi'"></button>
                     </div>
                 </div>
             </template>

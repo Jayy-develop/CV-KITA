@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+    <!-- Carbon Base -->
+    <rect width="64" height="64" rx="14" fill="#09090B"/>
+    <!-- Subtle inner technical border -->
+    <rect x="2" y="2" width="60" height="60" rx="12" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.5"/>
+    <!-- Acid Volt folded A4 corner spark -->
+    <path d="M40 12H50C51.1046 12 52 12.8954 52 14V24L40 12Z" fill="#C8FF00"/>
+    <!-- Geometric C (Page Spine) -->
+    <path d="M31 20H21C16.5817 20 13 23.5817 13 28V36C13 40.4183 16.5817 44 21 44H31" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="square"/>
+    <!-- Geometric K / Precision Arrow Accent -->
+    <path d="M36 24V44" stroke="#0047FF" stroke-width="6.5" stroke-linecap="square"/>
+    <path d="M50 26L39 35L50 44" stroke="#FFFFFF" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

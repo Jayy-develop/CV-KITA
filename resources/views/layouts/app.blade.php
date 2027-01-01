@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'CV KITA — Precision CV Workbench & ATS PDF Engine')</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,13 +21,8 @@
             <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-8">
                 {{-- Left: Brutalist-Minimal Swiss Brand Mark --}}
                 <div class="flex items-center gap-5">
-                    <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
-                        <span class="flex h-8 w-8 items-center justify-center rounded-md bg-[#09090B] font-mono-tech text-xs font-bold text-[#C8FF00] transition group-hover:bg-[#0047FF] group-hover:text-white">
-                            CK
-                        </span>
-                        <span class="font-display text-lg font-extrabold tracking-[-0.03em] text-[#09090B]">
-                            CV<span class="text-[#0047FF]">—</span>KITA
-                        </span>
+                    <a href="{{ route('home') }}" class="group inline-flex items-center">
+                        <x-brand-logo size="md" />
                     </a>
 
                     <span class="hidden items-center gap-1.5 border-l border-[#09090B]/15 pl-5 font-mono-tech text-[10px] font-semibold uppercase tracking-widest text-zinc-500 xl:inline-flex">
@@ -110,9 +106,8 @@
             <div class="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8">
                 <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
                     <div class="flex items-center gap-3">
-                        <span class="flex h-7 w-7 items-center justify-center rounded-md bg-[#09090B] font-mono-tech text-[11px] font-bold text-[#C8FF00]">CK</span>
-                        <span class="font-display text-base font-extrabold tracking-tight">CV—KITA</span>
-                        <span class="font-mono-tech text-[11px] text-zinc-400">// LARAVEL 13 + CHROMIUM A4</span>
+                        <x-brand-logo size="sm" />
+                        <span class="font-mono-tech text-[11px] text-zinc-400">// A4 VECTOR ENGINE</span>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-6 font-mono-tech text-[11px] font-semibold uppercase tracking-wider text-zinc-600">

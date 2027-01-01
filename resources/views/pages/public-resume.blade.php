@@ -8,9 +8,8 @@
 <div class="min-h-screen editor-canvas-bg pb-24">
     <div class="no-print sticky top-0 z-30 border-b border-[#09090B]/12 bg-[#F7F7F5]/95 backdrop-blur-md">
         <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
-            <a href="{{ route('home') }}" class="flex items-center gap-2">
-                <span class="flex h-7 w-7 items-center justify-center rounded-md bg-[#09090B] font-mono-tech text-[11px] font-bold text-[#C8FF00]">CK</span>
-                <span class="font-display text-base font-extrabold tracking-tight text-[#09090B]">CV<span class="text-[#0047FF]">—</span>KITA</span>
+            <a href="{{ route('home') }}" class="group inline-flex items-center">
+                <x-brand-logo size="sm" />
             </a>
 
             <div class="flex items-center gap-2">

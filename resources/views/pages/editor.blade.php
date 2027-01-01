@@ -52,9 +52,8 @@
     <header class="z-30 flex h-[52px] shrink-0 items-center justify-between gap-2 border-b border-[#09090B]/12 bg-white px-3">
         {{-- Left --}}
         <div class="flex min-w-0 items-center gap-2">
-            <a href="{{ auth()->check() ? route('dashboard') : route('home') }}" title="Kembali"
-                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#09090B] font-mono-tech text-xs font-bold text-[#C8FF00] transition hover:bg-[#0047FF] hover:text-white">
-                ←
+            <a href="{{ auth()->check() ? route('dashboard') : route('home') }}" title="Kembali" class="group inline-flex items-center">
+                <x-brand-logo size="sm" :show-text="false" />
             </a>
 
             <input

@@ -9,9 +9,8 @@
     {{-- Left Form Column --}}
     <div class="flex flex-col justify-between bg-white px-6 py-8 sm:px-12 lg:col-span-5 lg:px-14">
         <div class="flex items-center justify-between">
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 group">
-                <span class="flex h-8 w-8 items-center justify-center rounded-md bg-[#09090B] font-mono-tech text-xs font-bold text-[#C8FF00] transition group-hover:bg-[#0047FF] group-hover:text-white">CK</span>
-                <span class="font-display text-lg font-extrabold tracking-tight text-[#09090B]">CV<span class="text-[#0047FF]">—</span>KITA</span>
+            <a href="{{ route('home') }}" class="group inline-flex items-center">
+                <x-brand-logo size="md" />
             </a>
             <a href="{{ route('home') }}" class="font-mono-tech text-[11px] font-bold uppercase text-zinc-400 hover:text-[#09090B]">← Beranda</a>
         </div>

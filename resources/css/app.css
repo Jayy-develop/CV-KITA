@@ -44,9 +44,30 @@
 /* Rich midnight indigo stage */
 .midnight-stage {
     background:
-        radial-gradient(60% 60% at 20% 0%, rgba(37, 99, 235, 0.28) 0%, transparent 65%),
-        radial-gradient(50% 50% at 85% 100%, rgba(16, 185, 129, 0.18) 0%, transparent 65%),
+        radial-gradient(60% 60% at 20% 0%, rgba(37, 99, 235, 0.30) 0%, transparent 65%),
+        radial-gradient(50% 50% at 85% 100%, rgba(16, 185, 129, 0.20) 0%, transparent 65%),
         #0f172a;
+}
+
+.auth-grid-overlay {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+}
+
+.float-slow {
+    animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.float-slow-delayed {
+    animation: floatSlow 6.5s ease-in-out infinite;
+    animation-delay: 1.4s;
 }
 
 .editor-canvas-bg {

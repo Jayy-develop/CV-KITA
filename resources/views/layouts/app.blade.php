@@ -23,6 +23,7 @@
     <title>{{ $seoTitle }}</title>
 
     {{-- Primary SEO Meta --}}
+    <meta name="google-site-verification" content="h5ViqJXKEcIrjxEl1WXLuzGaNdeKf7sbZTCswLHj4Ac">
     <meta name="description" content="{{ $seoDescription }}">
     <meta name="keywords" content="{{ $seoKeywords }}">
     <meta name="author" content="CV Kita">

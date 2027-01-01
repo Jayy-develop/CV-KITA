@@ -60,7 +60,7 @@
                                     <div class="w-full p-4 text-[9px] leading-relaxed">
                                         <div class="border-b-2 pb-2" :style="`border-color: ${accent}`">
                                             <div class="text-xs font-extrabold" :style="`color: ${accent}`" x-text="preset === 'designer' ? 'Nadia Larasati' : (preset === 'freshgrad' ? 'Bagas Mahendra' : 'Raka Pratama')"></div>
-                                            <div class="text-[9px] font-semibold text-zinc-500" x-text="preset === 'designer' ? 'Senior Product Designer' : (preset === 'freshgrad' ? 'Junior Data Analyst' : 'Senior Full-Stack Engineer')"></div>
+                                            <div class="text-[9px] font-semibold text-zinc-500" x-text="preset === 'designer' ? 'Desainer Grafis & Konten' : (preset === 'freshgrad' ? 'Lulusan Manajemen Bisnis' : 'Manajer Operasional')"></div>
                                         </div>
                                         <div class="mt-2.5 space-y-2">
                                             <div>
@@ -79,15 +79,15 @@
                                         <div class="p-4 space-y-2.5">
                                             <div class="border-b border-zinc-100 pb-2">
                                                 <div class="text-xs font-extrabold text-[#09090B]" x-text="preset === 'designer' ? 'Nadia Larasati' : (preset === 'freshgrad' ? 'Bagas Mahendra' : 'Raka Pratama')"></div>
-                                                <div class="text-[9px] font-bold" :style="`color: ${accent}`" x-text="preset === 'designer' ? 'Senior Product Designer' : (preset === 'freshgrad' ? 'Junior Data Analyst' : 'Senior Full-Stack Engineer')"></div>
+                                                <div class="text-[9px] font-bold" :style="`color: ${accent}`" x-text="preset === 'designer' ? 'Desainer Grafis & Konten' : (preset === 'freshgrad' ? 'Lulusan Manajemen Bisnis' : 'Manajer Operasional')"></div>
                                             </div>
                                             <div class="border-l-2 border-zinc-200 pl-2">
-                                                <div class="font-bold">Pengalaman Inti</div>
-                                                <p class="mt-0.5 text-zinc-600">Eksekusi produk skala produksi.</p>
+                                                <div class="font-bold">Pengalaman Kerja</div>
+                                                <p class="mt-0.5 text-zinc-600">Mengelola proyek & pencapaian kerja harian dengan rapi.</p>
                                             </div>
                                             <div class="flex flex-wrap gap-1">
-                                                <span class="rounded bg-zinc-100 px-1.5 py-0.5 text-[7.5px] font-semibold">Core</span>
-                                                <span class="rounded bg-zinc-100 px-1.5 py-0.5 text-[7.5px] font-semibold">Tools</span>
+                                                <span class="rounded bg-zinc-100 px-1.5 py-0.5 text-[7.5px] font-semibold">Excel</span>
+                                                <span class="rounded bg-zinc-100 px-1.5 py-0.5 text-[7.5px] font-semibold">Komunikasi</span>
                                             </div>
                                         </div>
                                     </div>

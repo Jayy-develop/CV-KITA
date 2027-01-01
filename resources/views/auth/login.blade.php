@@ -86,7 +86,7 @@
                     <div class="flex items-start justify-between border-b border-zinc-100 pb-4">
                         <div>
                             <div class="text-xl font-extrabold tracking-tight text-[#09090B]">Raka Pratama</div>
-                            <div class="text-xs font-bold text-[#0047FF]">Senior Full-Stack Laravel Engineer</div>
+                            <div class="text-xs font-bold text-[#0047FF]">Manajer Operasional & Bisnis</div>
                         </div>
                         <div class="text-right text-[10px] text-zinc-400">
                             <div>raka@email.id</div>
@@ -95,22 +95,22 @@
                     </div>
 
                     <div class="mt-4 space-y-3.5">
-                        <p class="text-zinc-600">Berpengalaman 6+ tahun membangun aplikasi web & sistem pembayaran skala besar dengan performa cepat dan stabil.</p>
+                        <p class="text-zinc-600">Berpengalaman 6+ tahun memimpin tim operasional, melayani mitra perusahaan, dan meningkatkan efisiensi kerja harian.</p>
 
                         <div class="border-l-2 border-[#0047FF] pl-3.5">
                             <div class="flex justify-between font-bold">
-                                <span>Senior Software Engineer</span>
+                                <span>Manajer Operasional</span>
                                 <span class="text-[10px] text-zinc-400">2023 – Sekarang</span>
                             </div>
-                            <div class="text-[10px] font-semibold text-[#0047FF]">PT Nusantara FinTech Digital</div>
+                            <div class="text-[10px] font-semibold text-[#0047FF]">PT Nusantara Niaga Mandiri</div>
                             <ul class="mt-1.5 list-disc space-y-1 pl-4 text-zinc-600">
-                                <li>450.000+ transaksi setiap bulan dengan uptime 99,96%.</li>
-                                <li>Halaman dashboard merchant 62% lebih cepat.</li>
+                                <li>Mengelola 450+ mitra aktif setiap bulan dengan kepuasan 98%.</li>
+                                <li>Memimpin tim beranggotakan 8 orang dan menyusun laporan bulanan.</li>
                             </ul>
                         </div>
 
                         <div class="flex flex-wrap gap-1.5 pt-1">
-                            @foreach (['PHP 8', 'Laravel', 'PostgreSQL', 'Redis', 'Tailwind', 'Docker'] as $tag)
+                            @foreach (['Manajemen Tim', 'Microsoft Excel', 'Laporan Keuangan', 'Negosiasi', 'Pelayanan Klien'] as $tag)
                                 <span class="rounded-md bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold text-zinc-700">{{ $tag }}</span>
                             @endforeach
                         </div>

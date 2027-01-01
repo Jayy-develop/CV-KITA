@@ -29,7 +29,7 @@ class HomeController extends Controller
             ->when($category && $category !== 'Semua', fn ($q) => $q->where('category', $category))
             ->get();
 
-        $categories = ['Semua', 'ATS-Friendly', 'Minimalis', 'Modern'];
+        $categories = ['Semua', 'Standar HRD', 'Minimalis', 'Modern'];
 
         return view('pages.templates', [
             'templates' => $templates,

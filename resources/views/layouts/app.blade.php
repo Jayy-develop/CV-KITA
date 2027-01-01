@@ -112,9 +112,9 @@
                     <div>
                         <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Pilihan Template</h3>
                         <ul class="mt-3 space-y-2 text-sm font-medium text-zinc-600">
-                            <li><a href="{{ route('resumes.quick-start', ['template' => 'ats-classic']) }}" class="hover:text-[#0047FF]">ATS Classic</a></li>
-                            <li><a href="{{ route('resumes.quick-start', ['template' => 'modern-minimal']) }}" class="hover:text-[#0047FF]">Modern Minimal</a></li>
-                            <li><a href="{{ route('resumes.quick-start', ['template' => 'two-column']) }}" class="hover:text-[#0047FF]">Two-Column Pro</a></li>
+                            <li><a href="{{ route('resumes.quick-start', ['template' => 'ats-classic']) }}" class="hover:text-[#0047FF]">Klasik Rapi</a></li>
+                            <li><a href="{{ route('resumes.quick-start', ['template' => 'modern-minimal']) }}" class="hover:text-[#0047FF]">Modern Minimalis</a></li>
+                            <li><a href="{{ route('resumes.quick-start', ['template' => 'two-column']) }}" class="hover:text-[#0047FF]">Elegan 2 Kolom</a></li>
                         </ul>
                     </div>
                     <div>

@@ -46,9 +46,9 @@ class ResumeController extends Controller
             : ResumeDefaultData::presetContent($preset);
 
         $presetTitles = [
-            'designer' => 'CV Product Designer',
-            'freshgrad' => 'CV Junior Data Analyst',
-            'engineer' => 'CV Software Engineer',
+            'designer' => 'CV Desainer Grafis & Konten',
+            'freshgrad' => 'CV Lulusan Baru',
+            'engineer' => 'CV Manajer Operasional',
         ];
 
         $resume = Resume::create([

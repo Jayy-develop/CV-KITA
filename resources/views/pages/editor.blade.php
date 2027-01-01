@@ -118,15 +118,15 @@
                     •••
                 </button>
                 <div x-show="open" x-cloak @click.outside="open = false"
-                    class="absolute right-0 mt-1.5 w-48 rounded-lg border border-[#09090B]/15 bg-white p-1.5 text-xs shadow-2xl">
-                    <button type="button" @click="loadSampleData(); open = false" class="flex w-full rounded-md px-3 py-2 text-left font-semibold hover:bg-[#F7F7F5]">Muat Contoh</button>
-                    <a :href="jsonUrl" @click="open = false" class="flex w-full rounded-md px-3 py-2 text-left font-semibold hover:bg-[#F7F7F5]">Export JSON</a>
-                    <label class="flex w-full cursor-pointer rounded-md px-3 py-2 text-left font-semibold hover:bg-[#F7F7F5]">
-                        Import JSON
+                    class="absolute right-0 mt-1.5 w-52 rounded-xl border border-zinc-200 bg-white p-1.5 text-xs shadow-2xl">
+                    <button type="button" @click="loadSampleData(); open = false" class="flex w-full rounded-lg px-3 py-2 text-left font-semibold hover:bg-zinc-100">Muat Contoh CV</button>
+                    <a :href="jsonUrl" @click="open = false" class="flex w-full rounded-lg px-3 py-2 text-left font-semibold hover:bg-zinc-100">Simpan File Cadangan</a>
+                    <label class="flex w-full cursor-pointer rounded-lg px-3 py-2 text-left font-semibold hover:bg-zinc-100">
+                        Buka File Cadangan
                         <input type="file" accept=".json,application/json" @change="importJson($event); open = false" class="hidden">
                     </label>
                     <div class="my-1 border-t border-zinc-100"></div>
-                    <button type="button" @click="clearAllData(); open = false" class="flex w-full rounded-md px-3 py-2 text-left font-semibold text-rose-600 hover:bg-rose-50">Reset Kosong</button>
+                    <button type="button" @click="clearAllData(); open = false" class="flex w-full rounded-lg px-3 py-2 text-left font-semibold text-rose-600 hover:bg-rose-50">Kosongkan Semua</button>
                 </div>
             </div>
 
@@ -222,9 +222,9 @@
             <div class="flex-1 overflow-auto p-6 pb-24 sm:p-10 sm:pb-24">
                 <div class="mx-auto flex flex-col items-center" :style="`min-height: ${Math.round(1123 * zoom + 48)}px;`">
                     <div class="origin-top transition-transform duration-150" :style="`transform: scale(${zoom}); width: 210mm;`">
-                        <div class="mb-2 flex items-center justify-between font-mono-tech text-[10px] font-bold uppercase tracking-widest text-zinc-500">
-                            <span>A4 · 210 × 297MM</span>
-                            <span x-text="templateSlug.toUpperCase()"></span>
+                        <div class="mb-2 flex items-center justify-between text-xs font-semibold text-zinc-500">
+                            <span>Pratinjau Kertas A4</span>
+                            <span x-text="templateSlug === 'ats-classic' ? 'Klasik Rapi' : (templateSlug === 'modern-minimal' ? 'Modern Minimalis' : 'Elegan 2 Kolom')"></span>
                         </div>
                         <div class="shadow-2xl shadow-black/20 ring-1 ring-[#09090B]/15">
                             @include('editor.live-preview')
@@ -233,15 +233,15 @@
                 </div>
             </div>
 
-            {{-- Carbon Floating Command Dock --}}
-            <div class="pointer-events-auto absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-md bg-[#09090B] px-2.5 py-1.5 font-mono-tech text-[11px] font-bold text-white shadow-2xl ring-1 ring-white/15">
-                <button type="button" @click="zoom = Math.max(0.45, +(zoom - 0.1).toFixed(2))" class="flex h-7 w-7 items-center justify-center rounded-sm hover:bg-white/15">−</button>
-                <span class="w-11 text-center text-[11px]" x-text="Math.round(zoom * 100) + '%'"></span>
-                <button type="button" @click="zoom = Math.min(1.25, +(zoom + 0.1).toFixed(2))" class="flex h-7 w-7 items-center justify-center rounded-sm hover:bg-white/15">+</button>
-                <button type="button" @click="autoFitZoom()" class="rounded-sm px-2 py-1 text-[10px] text-zinc-400 hover:bg-white/15 hover:text-white">FIT</button>
+            {{-- Floating Preview Bar --}}
+            <div class="pointer-events-auto absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1 rounded-xl bg-[#09090B] px-3 py-1.5 text-xs font-bold text-white shadow-2xl ring-1 ring-white/15">
+                <button type="button" @click="zoom = Math.max(0.45, +(zoom - 0.1).toFixed(2))" class="flex h-7 w-7 items-center justify-center rounded-lg hover:bg-white/15">−</button>
+                <span class="w-11 text-center text-xs" x-text="Math.round(zoom * 100) + '%'"></span>
+                <button type="button" @click="zoom = Math.min(1.25, +(zoom + 0.1).toFixed(2))" class="flex h-7 w-7 items-center justify-center rounded-lg hover:bg-white/15">+</button>
+                <button type="button" @click="autoFitZoom()" class="rounded-lg px-2.5 py-1 text-[11px] text-zinc-300 hover:bg-white/15 hover:text-white">Pas Layar</button>
                 <span class="mx-1 h-4 w-px bg-white/15"></span>
-                <button type="button" @click="language = language === 'id' ? 'en' : 'id'; markDirty()" class="rounded-sm bg-white/10 px-2.5 py-1 text-[10px] text-[#C8FF00] hover:bg-white/20" x-text="language.toUpperCase()"></button>
-                <button type="button" @click="downloadPdf()" :disabled="isExportingPdf" class="ml-1 rounded-sm bg-[#0047FF] px-3 py-1 text-[10px] font-bold text-white hover:bg-[#1e5bff] disabled:opacity-60">PDF ↗</button>
+                <button type="button" @click="language = language === 'id' ? 'en' : 'id'; markDirty()" class="rounded-lg bg-white/10 px-2.5 py-1 text-[11px] text-[#C8FF00] hover:bg-white/20" x-text="language === 'id' ? 'ID' : 'EN'" title="Ganti bahasa judul CV"></button>
+                <button type="button" @click="downloadPdf()" :disabled="isExportingPdf" class="ml-1 rounded-lg bg-[#0047FF] px-3.5 py-1 text-[11px] font-bold text-white hover:bg-[#1e5bff] disabled:opacity-60">Unduh PDF</button>
             </div>
         </section>
     </div>
@@ -265,12 +265,12 @@
                     <input type="text" x-model="slug" @change="saveNow(false)" class="w-full bg-transparent px-2.5 py-2 font-mono-tech text-xs font-bold text-[#09090B] outline-none">
                 </div>
 
-                <div x-show="isPublic" class="rounded-md bg-[#09090B] p-3.5 text-white">
+                <div x-show="isPublic" class="rounded-xl bg-[#09090B] p-3.5 text-white">
                     <div class="flex items-center gap-2">
-                        <input type="text" readonly :value="publicUrl" class="w-full rounded-sm bg-white/10 px-2.5 py-1.5 font-mono-tech text-[11px] text-white outline-none">
-                        <button type="button" @click="copyPublicLink()" class="shrink-0 rounded-sm bg-[#C8FF00] px-3 py-1.5 font-mono-tech text-[10px] font-bold uppercase text-[#09090B]" x-text="copiedPublicUrl ? 'OK' : 'COPY'"></button>
+                        <input type="text" readonly :value="publicUrl" class="w-full rounded-lg bg-white/10 px-3 py-1.5 text-xs text-white outline-none">
+                        <button type="button" @click="copyPublicLink()" class="shrink-0 rounded-lg bg-[#C8FF00] px-3.5 py-1.5 text-xs font-bold text-[#09090B]" x-text="copiedPublicUrl ? 'Tersalin!' : 'Salin'"></button>
                     </div>
-                    <a :href="publicUrl" target="_blank" class="mt-2 inline-block font-mono-tech text-[10px] font-bold text-[#C8FF00] hover:underline">Buka Link ↗</a>
+                    <a :href="publicUrl" target="_blank" class="mt-2 inline-block text-xs font-bold text-[#C8FF00] hover:underline">Buka Halaman CV →</a>
                 </div>
             </div>
 

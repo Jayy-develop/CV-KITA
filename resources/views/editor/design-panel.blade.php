@@ -1,12 +1,12 @@
 <div class="space-y-5">
     <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
         <h2 class="font-display text-lg font-extrabold text-[#09090B]">Desain & Urutan</h2>
-        <span class="font-mono-tech text-[10px] uppercase text-zinc-400">STYLE</span>
+        <span class="text-xs font-medium text-zinc-400">Tampilan</span>
     </div>
 
     {{-- Template --}}
     <div>
-        <div class="mb-2 font-mono-tech text-[10px] font-bold uppercase tracking-widest text-zinc-400">TEMPLATE</div>
+        <div class="mb-2 text-xs font-bold text-zinc-500">Pilih Gaya CV</div>
         <div class="grid grid-cols-3 gap-2">
             @foreach ($templates as $tpl)
                 <button
@@ -44,8 +44,8 @@
                     style="background-color: {{ $preset['hex'] }}"
                 ></button>
             @endforeach
-            <label class="flex h-6 cursor-pointer items-center gap-1 rounded-xs border border-[#09090B]/15 bg-[#F7F7F5] px-2 font-mono-tech text-[10px] font-bold uppercase text-[#09090B]">
-                HEX
+            <label class="flex h-6 cursor-pointer items-center gap-1 rounded-md border border-zinc-200 bg-[#F7F7F5] px-2 text-[10px] font-bold text-[#09090B]">
+                Lainnya
                 <input type="color" x-model="theme.accentColor" @input="markDirty()" class="h-3.5 w-3.5 cursor-pointer border-0 bg-transparent p-0">
             </label>
         </div>
@@ -54,7 +54,7 @@
     {{-- Typography --}}
     <div class="space-y-3 border-t border-zinc-100 pt-4">
         <div>
-            <label class="mb-1 block font-mono-tech text-[10px] font-bold uppercase text-zinc-400">FONT</label>
+            <label class="mb-1 block text-xs font-bold text-zinc-500">Gaya Huruf</label>
             <select x-model="theme.fontFamily" @change="markDirty()" class="w-full rounded-md border border-[#09090B]/15 bg-[#F7F7F5] px-3 py-2 text-xs font-bold text-[#09090B] outline-none focus:border-[#0047FF] focus:bg-white">
                 @foreach (array_keys($fontOptions) as $fontName)
                     <option value="{{ $fontName }}">{{ $fontName }}</option>
@@ -89,7 +89,7 @@
 
     {{-- Section Order --}}
     <div class="border-t border-zinc-100 pt-4">
-        <div class="mb-2 font-mono-tech text-[10px] font-bold uppercase tracking-widest text-zinc-400">URUTAN BAGIAN</div>
+        <div class="mb-2 text-xs font-bold text-zinc-500">Urutan Bagian CV</div>
         <div class="space-y-1.5">
             <template x-for="(sec, idx) in sectionOrder" :key="sec.key">
                 <div

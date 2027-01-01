@@ -314,9 +314,9 @@ export default function resumeEditor(config) {
                     this.ensureStructure();
                     this.markDirty();
                     this.saveNow();
-                    this.showToast('Data CV berhasil diimpor dari JSON!');
+                    this.showToast('File cadangan CV berhasil dibuka!');
                 } catch (err) {
-                    this.showToast('File JSON tidak valid untuk CV Kita.', 'error');
+                    this.showToast('File cadangan tidak bisa dibaca.', 'error');
                 }
             };
             reader.readAsText(file);
@@ -584,12 +584,12 @@ export default function resumeEditor(config) {
 
             return [
                 { label: 'Nama lengkap & posisi terisi', ok: hasIdentity, weight: 15 },
-                { label: 'Email + nomor telepon / LinkedIn', ok: hasContact, weight: 15 },
-                { label: 'Ringkasan profil padat (≥ 60 karakter)', ok: hasSummary, weight: 15 },
-                { label: 'Minimal 1 pengalaman kerja terisi', ok: hasExperience, weight: 20 },
-                { label: 'Poin pengalaman memuat angka terukur', ok: hasMetrics, weight: 15 },
+                { label: 'Email + nomor HP / LinkedIn terisi', ok: hasContact, weight: 15 },
+                { label: 'Ringkasan diri cukup jelas (≥ 60 karakter)', ok: hasSummary, weight: 15 },
+                { label: 'Minimal 1 pengalaman kerja / magang terisi', ok: hasExperience, weight: 20 },
+                { label: 'Poin pengalaman menyertakan hasil angka', ok: hasMetrics, weight: 15 },
                 { label: 'Riwayat pendidikan tercantum', ok: hasEducation, weight: 10 },
-                { label: 'Daftar keahlian / kata kunci terisi', ok: hasSkills, weight: 10 },
+                { label: 'Daftar keahlian sudah terisi', ok: hasSkills, weight: 10 },
             ];
         },
 
@@ -598,7 +598,7 @@ export default function resumeEditor(config) {
         },
 
         get atsLabel() {
-            if (this.atsScore >= 85) return 'Sangat Siap ATS';
+            if (this.atsScore >= 85) return 'Sangat Siap Kirim';
             if (this.atsScore >= 60) return 'Cukup Baik';
             return 'Perlu Dilengkapi';
         },

@@ -85,28 +85,28 @@
                 <div class="col-span-4 bg-[#0F766E] p-5 text-white">
                     <div class="mb-3 h-11 w-11 rounded-full bg-white/25"></div>
                     <div class="text-sm font-extrabold leading-tight">Nadia Larasati</div>
-                    <div class="mt-0.5 text-[10px] text-white/80">Product Designer</div>
+                    <div class="mt-0.5 text-[10px] text-white/80">Desainer Grafis</div>
                     <div class="mt-4 border-t border-white/20 pt-3 text-[9px] text-white/85 space-y-1">
-                        <div>nadia@design.id</div>
+                        <div>nadia@email.id</div>
                         <div>Bandung</div>
                     </div>
                     <div class="mt-4 flex flex-wrap gap-1">
-                        <span class="rounded bg-white/15 px-1.5 py-0.5 text-[8.5px]">Figma</span>
-                        <span class="rounded bg-white/15 px-1.5 py-0.5 text-[8.5px]">UI/UX</span>
+                        <span class="rounded bg-white/15 px-1.5 py-0.5 text-[8.5px]">Canva</span>
+                        <span class="rounded bg-white/15 px-1.5 py-0.5 text-[8.5px]">Photoshop</span>
                     </div>
                 </div>
                 <div class="col-span-8 p-6 text-[10.5px] leading-relaxed space-y-3.5">
                     <div>
                         <div class="border-b-2 border-[#0F766E] pb-0.5 text-[9.5px] font-extrabold uppercase text-[#0F766E]">Ringkasan</div>
-                        <p class="mt-1.5 text-zinc-600">Desainer produk 5+ tahun merancang aplikasi web dan mobile yang ramah pengguna.</p>
+                        <p class="mt-1.5 text-zinc-600">Desainer kreatif 5+ tahun membuat materi promosi, katalog, dan konten media sosial.</p>
                     </div>
                     <div>
                         <div class="border-b-2 border-[#0F766E] pb-0.5 text-[9.5px] font-extrabold uppercase text-[#0F766E]">Pengalaman</div>
-                        <div class="mt-1.5 font-bold">Senior Product Designer</div>
-                        <div class="text-[9.5px] font-semibold text-[#0F766E]">SakuDigital Pay · 2023 – Sekarang</div>
+                        <div class="mt-1.5 font-bold">Desainer Grafis Senior</div>
+                        <div class="text-[9.5px] font-semibold text-[#0F766E]">Ruang Karya Kreatif · 2023 – Sekarang</div>
                         <ul class="mt-1 list-disc space-y-0.5 pl-4 text-zinc-600">
-                            <li>Konversi pendaftaran pengguna naik 34%.</li>
-                            <li>120+ komponen sistem desain Figma.</li>
+                            <li>Kampanye produk menaikkan interaksi audiens 34%.</li>
+                            <li>Menyusun panduan desain dan warna merek perusahaan.</li>
                         </ul>
                     </div>
                 </div>

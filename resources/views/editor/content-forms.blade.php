@@ -3,8 +3,8 @@
     {{-- 01. PERSONAL --}}
     <div x-show="openSection === 'personal'" class="space-y-4">
         <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
-            <h2 class="font-display text-lg font-extrabold text-[#09090B]">01 · Data Pribadi</h2>
-            <span class="font-mono-tech text-[10px] uppercase text-zinc-400">HEADER</span>
+            <h2 class="font-display text-lg font-extrabold text-[#09090B]">Data Pribadi</h2>
+            <span class="text-xs font-medium text-zinc-400">Bagian Atas CV</span>
         </div>
 
         <div class="flex items-center gap-3 rounded-md border border-[#09090B]/10 bg-[#F7F7F5] p-3">
@@ -30,8 +30,8 @@
                     class="w-full rounded-md border border-[#09090B]/15 bg-[#F7F7F5] px-3 py-2 text-xs font-semibold text-[#09090B] outline-none focus:border-[#0047FF] focus:bg-white">
             </div>
             <div class="sm:col-span-2">
-                <label class="mb-1 block font-mono-tech text-[10px] font-bold uppercase text-zinc-500">Posisi / Headline</label>
-                <input type="text" x-model="content.personal.jobTitle" @input="markDirty()" placeholder="Senior Full-Stack Engineer"
+                <label class="mb-1 block text-xs font-bold text-zinc-600">Posisi / Pekerjaan yang Dilamar</label>
+                <input type="text" x-model="content.personal.jobTitle" @input="markDirty()" placeholder="Contoh: Staf Administrasi / Desainer / Marketing"
                     class="w-full rounded-md border border-[#09090B]/15 bg-[#F7F7F5] px-3 py-2 text-xs font-semibold text-[#09090B] outline-none focus:border-[#0047FF] focus:bg-white">
             </div>
             <div>
@@ -50,18 +50,18 @@
                     class="w-full rounded-md border border-[#09090B]/15 bg-[#F7F7F5] px-3 py-2 text-xs font-medium text-[#09090B] outline-none focus:border-[#0047FF] focus:bg-white">
             </div>
             <div>
-                <label class="mb-1 block font-mono-tech text-[10px] font-bold uppercase text-zinc-500">Website</label>
-                <input type="text" x-model="content.personal.website" @input="markDirty()" placeholder="domain.dev"
+                <label class="mb-1 block text-xs font-bold text-zinc-600">Website (Opsional)</label>
+                <input type="text" x-model="content.personal.website" @input="markDirty()" placeholder="contoh: nama-kamu.com"
                     class="w-full rounded-md border border-[#09090B]/15 bg-[#F7F7F5] px-3 py-2 text-xs font-medium text-[#09090B] outline-none focus:border-[#0047FF] focus:bg-white">
             </div>
             <div>
-                <label class="mb-1 block font-mono-tech text-[10px] font-bold uppercase text-zinc-500">LinkedIn</label>
-                <input type="text" x-model="content.personal.linkedin" @input="markDirty()" placeholder="linkedin.com/in/..."
+                <label class="mb-1 block text-xs font-bold text-zinc-600">LinkedIn (Opsional)</label>
+                <input type="text" x-model="content.personal.linkedin" @input="markDirty()" placeholder="linkedin.com/in/nama-kamu"
                     class="w-full rounded-md border border-[#09090B]/15 bg-[#F7F7F5] px-3 py-2 text-xs font-medium text-[#09090B] outline-none focus:border-[#0047FF] focus:bg-white">
             </div>
             <div class="sm:col-span-2">
-                <label class="mb-1 block font-mono-tech text-[10px] font-bold uppercase text-zinc-500">GitHub / Portofolio</label>
-                <input type="text" x-model="content.personal.github" @input="markDirty()" placeholder="github.com/..."
+                <label class="mb-1 block text-xs font-bold text-zinc-600">Media Sosial / Link Karya (Opsional)</label>
+                <input type="text" x-model="content.personal.github" @input="markDirty()" placeholder="instagram.com/nama atau link hasil karya"
                     class="w-full rounded-md border border-[#09090B]/15 bg-[#F7F7F5] px-3 py-2 text-xs font-medium text-[#09090B] outline-none focus:border-[#0047FF] focus:bg-white">
             </div>
         </div>
@@ -70,8 +70,8 @@
     {{-- 02. SUMMARY --}}
     <div x-show="openSection === 'summary'" x-cloak class="space-y-4">
         <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
-            <h2 class="font-display text-lg font-extrabold text-[#09090B]">02 · Ringkasan</h2>
-            <span class="font-mono-tech text-[10px] text-zinc-400" x-text="(content.summary || '').length + ' CHARS'"></span>
+            <h2 class="font-display text-lg font-extrabold text-[#09090B]">Ringkasan Diri</h2>
+            <span class="text-xs text-zinc-400" x-text="(content.summary || '').length + ' karakter'"></span>
         </div>
         <textarea rows="6" x-model="content.summary" @input="markDirty()" placeholder="Tulis 2–4 kalimat tentang pengalaman, keahlian inti, dan pencapaian terbesarmu..."
             class="w-full rounded-md border border-[#09090B]/15 bg-[#F7F7F5] p-3.5 text-xs leading-relaxed text-[#09090B] outline-none focus:border-[#0047FF] focus:bg-white"></textarea>
@@ -110,7 +110,7 @@
                                 <button type="button" @click="removeHighlight(idx, hIdx)" class="mt-1 rounded p-1 text-zinc-400 hover:text-rose-600">&times;</button>
                             </div>
                         </template>
-                        <button type="button" @click="addHighlight(idx)" class="font-mono-tech text-[10px] font-bold uppercase text-[#0047FF] hover:underline">+ Bullet</button>
+                        <button type="button" @click="addHighlight(idx)" class="text-xs font-bold text-[#0047FF] hover:underline">+ Tambah Poin Tugas / Prestasi</button>
                     </div>
                 </div>
             </template>
@@ -159,8 +159,8 @@
                         <span class="text-xs font-extrabold text-[#09090B]" x-text="sk.category || 'Kategori #' + (idx + 1)"></span>
                         <button type="button" @click="removeSkill(idx)" class="font-mono-tech text-[10px] font-bold uppercase text-rose-600 hover:underline">Hapus</button>
                     </div>
-                    <input type="text" x-model="sk.category" @input="markDirty()" placeholder="Kategori (Backend, Design, Tools)" class="w-full rounded-md border border-[#09090B]/15 bg-white px-2.5 py-1.5 text-xs font-semibold outline-none focus:border-[#0047FF]">
-                    <textarea rows="2" x-model="sk.items" @input="markDirty()" placeholder="Pisahkan dengan koma: PHP 8, Laravel, Docker" class="w-full rounded-md border border-[#09090B]/15 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#0047FF]"></textarea>
+                    <input type="text" x-model="sk.category" @input="markDirty()" placeholder="Kelompok Keahlian (mis. Komputer, Komunikasi, Desain)" class="w-full rounded-md border border-[#09090B]/15 bg-white px-2.5 py-1.5 text-xs font-semibold outline-none focus:border-[#0047FF]">
+                    <textarea rows="2" x-model="sk.items" @input="markDirty()" placeholder="Pisahkan dengan koma: Microsoft Excel, Komunikasi, Canva, Kerja Tim" class="w-full rounded-md border border-[#09090B]/15 bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#0047FF]"></textarea>
                 </div>
             </template>
         </div>

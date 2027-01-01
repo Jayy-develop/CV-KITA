@@ -130,8 +130,8 @@
                         {{-- Status Pill --}}
                         @if ($resume->is_public)
                             <a href="{{ route('public.resume.show', $resume->slug) }}" target="_blank"
-                               class="absolute right-2.5 top-2.5 rounded-xs bg-[#09090B] px-2 py-0.5 font-mono-tech text-[9.5px] font-bold uppercase text-[#C8FF00]">
-                                LIVE · {{ $resume->views_count }}
+                               class="absolute right-2.5 top-2.5 rounded-full bg-[#09090B] px-2.5 py-0.5 text-[10px] font-bold text-[#C8FF00]">
+                                Publik · {{ $resume->views_count }}x dilihat
                             </a>
                         @endif
                     </div>
@@ -145,7 +145,7 @@
                                 </h2>
                                 <span class="h-2.5 w-2.5 shrink-0 rounded-xs" style="background-color: {{ $accent }}"></span>
                             </div>
-                            <div class="mt-1 flex items-center justify-between font-mono-tech text-[10px] text-zinc-400">
+                            <div class="mt-1 flex items-center justify-between text-[11px] text-zinc-400">
                                 <span>{{ $tpl?->name ?? $resume->template_slug }}</span>
                                 <span>{{ $resume->updated_at->diffForHumans(null, true) }}</span>
                             </div>
@@ -182,8 +182,8 @@
             <form method="POST" action="{{ route('resumes.store') }}" class="mt-4 space-y-4">
                 @csrf
                 <div>
-                    <label class="mb-1 block font-mono-tech text-[10px] font-bold uppercase text-zinc-500">Judul CV</label>
-                    <input type="text" name="title" placeholder="CV Software Engineer" required
+                    <label class="mb-1 block text-xs font-bold text-zinc-600">Judul CV</label>
+                    <input type="text" name="title" placeholder="Contoh: CV Lamaran Kerja 2027" required
                         class="w-full rounded-md border border-[#09090B]/15 bg-[#F7F7F5] px-3 py-2.5 text-sm outline-none focus:border-[#0047FF] focus:bg-white">
                 </div>
 

@@ -16,9 +16,9 @@ class DatabaseSeeder extends Seeder
         $templates = [
             [
                 'slug' => 'ats-classic',
-                'name' => 'ATS Classic',
-                'category' => 'ATS-Friendly',
-                'description' => 'Tata letak satu kolom super rapi, hierarki tegas, dan optimal dibaca sistem ATS serta HRD perusahaan korporat maupun startup.',
+                'name' => 'Klasik Rapi',
+                'category' => 'Standar HRD',
+                'description' => 'Tata letak satu kolom super rapi, tegas, dan paling mudah dibaca oleh HRD perusahaan swasta, bank, maupun BUMN.',
                 'badge' => 'Paling Populer',
                 'default_accent' => '#1e293b',
                 'is_active' => true,
@@ -26,9 +26,9 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'slug' => 'modern-minimal',
-                'name' => 'Modern Minimal',
+                'name' => 'Modern Minimalis',
                 'category' => 'Minimalis',
-                'description' => 'Desain kontemporer dengan aksen garis atas, tipografi bersih, dan badge keahlian elegan untuk peran produk, teknologi, dan kreatif.',
+                'description' => 'Desain bersih dengan garis warna di atas dan susunan keahlian rapi — cocok untuk berbagai bidang kerja dan kreatif.',
                 'badge' => 'Elegan',
                 'default_accent' => '#2563eb',
                 'is_active' => true,
@@ -36,9 +36,9 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'slug' => 'two-column',
-                'name' => 'Two-Column Pro',
+                'name' => 'Elegan 2 Kolom',
                 'category' => 'Modern',
-                'description' => 'Format dua kolom eksekutif dengan sidebar kontak & keahlian yang ringkas serta area utama lega untuk pengalaman kerja dan proyek.',
+                'description' => 'Format dua kolom dengan panel kontak & keahlian di sisi kiri serta ruang pengalaman kerja yang lega di sebelah kanan.',
                 'badge' => 'Eksekutif',
                 'default_accent' => '#0f766e',
                 'is_active' => true,
@@ -61,7 +61,7 @@ class DatabaseSeeder extends Seeder
         if ($demoUser->resumes()->count() === 0) {
             Resume::create([
                 'user_id' => $demoUser->id,
-                'title' => 'CV Senior Full-Stack Engineer (ATS)',
+                'title' => 'CV Manajer Operasional (Klasik Rapi)',
                 'slug' => 'raka-pratama',
                 'template_slug' => 'ats-classic',
                 'language' => 'id',
@@ -73,7 +73,7 @@ class DatabaseSeeder extends Seeder
 
             Resume::create([
                 'user_id' => $demoUser->id,
-                'title' => 'CV Tech Lead — Modern 2 Kolom',
+                'title' => 'CV Lamaran Baru — 2 Kolom',
                 'slug' => 'raka-pratama-pro',
                 'template_slug' => 'two-column',
                 'language' => 'id',

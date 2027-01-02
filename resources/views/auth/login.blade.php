@@ -12,14 +12,7 @@
         email: @js(old('email', '')),
         password: '',
         showPass: false,
-        submitting: false,
-        demoFilled: false,
-        fillDemo() {
-            this.email = 'demo@cvkita.id';
-            this.password = 'password123';
-            this.demoFilled = true;
-            setTimeout(() => this.demoFilled = false, 2000);
-        }
+        submitting: false
     }"
     class="hero-aura relative flex min-h-screen flex-col justify-between overflow-x-hidden px-4 py-6 sm:px-6"
 >
@@ -74,7 +67,7 @@
                 </a>
                 @unless ($googleEnabled)
                     <p class="mt-2 text-center text-[11px] font-medium text-slate-400">
-                        Segera aktif — sementara bisa masuk dengan email atau Akun Demo.
+                        Segera aktif — sementara bisa masuk dengan email di bawah.
                     </p>
                 @endunless
             </div>
@@ -150,14 +143,8 @@
                 <div class="flex items-center justify-between pt-0.5">
                     <label class="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600 select-none">
                         <input type="checkbox" name="remember" checked class="h-4 w-4 rounded-md border-slate-300 text-blue-600 focus:ring-blue-500">
-                        Ingat saya
+                        Ingat saya di perangkat ini
                     </label>
-                    <button
-                        type="button"
-                        @click="fillDemo()"
-                        class="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200/80 transition hover:bg-emerald-100"
-                        x-text="demoFilled ? 'Terisi ✓' : 'Isi Akun Demo'"
-                    ></button>
                 </div>
 
                 <button
@@ -182,10 +169,8 @@
             </p>
         </div>
 
-        {{-- Subtle bottom helper links --}}
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-medium text-slate-500">
-            <span>Demo: <strong class="text-slate-700">demo@cvkita.id</strong> / <strong class="text-slate-700">password123</strong></span>
-            <span class="hidden text-slate-300 sm:inline">•</span>
+        {{-- Subtle bottom helper link --}}
+        <div class="mt-5 text-center text-xs font-medium text-slate-500">
             <a href="{{ route('resumes.quick-start') }}" class="font-semibold text-blue-600 hover:underline">Coba buat CV tanpa akun →</a>
         </div>
     </main>

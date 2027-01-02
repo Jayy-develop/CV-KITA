@@ -82,7 +82,7 @@ class AuthController extends Controller
     {
         if (! $this->isGoogleConfigured()) {
             return redirect()->route('login')
-                ->withErrors(['google' => 'Login Google belum diaktifkan di server. Sementara masuk pakai email atau Akun Demo dulu ya.']);
+                ->withErrors(['google' => 'Login Google belum diaktifkan di server. Sementara masuk pakai email dulu ya.']);
         }
 
         $state = Str::random(40);

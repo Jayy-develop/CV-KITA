@@ -54,8 +54,8 @@
     {{-- ================= CLEAN MODERN TOP BAR ================= --}}
     <header class="z-30 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-slate-200/80 bg-white px-3 sm:px-4">
         {{-- Left --}}
-        <div class="flex min-w-0 items-center gap-2.5">
-            <a href="{{ auth()->check() ? route('dashboard') : route('home') }}" title="Kembali" class="group inline-flex items-center">
+        <div class="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <a href="{{ auth()->check() ? route('dashboard') : route('home') }}" title="Kembali" class="group inline-flex shrink-0 items-center">
                 <x-brand-logo size="sm" :show-text="false" />
             </a>
 
@@ -64,10 +64,10 @@
                 x-model="title"
                 @input="markDirty()"
                 placeholder="Judul CV..."
-                class="w-32 truncate rounded-xl border border-transparent px-2.5 py-1.5 text-xs font-bold text-slate-900 outline-none transition hover:bg-slate-100 focus:border-blue-500 focus:bg-white sm:w-56"
+                class="hidden w-40 truncate rounded-xl border border-transparent px-2.5 py-1.5 text-xs font-bold text-slate-900 outline-none transition hover:bg-slate-100 focus:border-blue-500 focus:bg-white sm:block lg:w-56"
             >
 
-            <span class="hidden items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-500 md:inline-flex">
+            <span class="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-500 md:inline-flex">
                 <span class="h-1.5 w-1.5 rounded-full"
                     :class="saveStatus === 'saving' ? 'bg-blue-500 animate-pulse' : (saveStatus === 'saved' ? 'bg-emerald-500' : (saveStatus === 'error' ? 'bg-rose-500' : 'bg-amber-500'))"></span>
                 <span x-text="saveStatus === 'saving' ? 'Menyimpan...' : (saveStatus === 'saved' ? 'Tersimpan' : 'Belum disimpan')"></span>
@@ -75,11 +75,11 @@
         </div>
 
         {{-- Right Actions --}}
-        <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {{-- AI Fill Trigger --}}
             <button type="button" @click="openAiModal()"
-                class="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 ring-1 ring-indigo-200 transition hover:bg-indigo-100">
-                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-indigo-50 px-2.5 py-1.5 text-xs font-bold text-indigo-700 ring-1 ring-indigo-200 transition hover:bg-indigo-100 sm:gap-1.5 sm:px-3">
+                <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
                 </svg>
                 <span class="hidden sm:inline">Isi pakai AI</span>
@@ -87,16 +87,16 @@
             </button>
 
             {{-- Live Score Pill --}}
-            <div class="relative">
+            <div class="relative shrink-0">
                 <button type="button" @click="showAtsPopover = !showAtsPopover"
                     :class="atsScore >= 85 ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' : (atsScore >= 60 ? 'bg-blue-50 text-blue-700 ring-blue-200' : 'bg-amber-50 text-amber-700 ring-amber-200')"
-                    class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold ring-1 transition hover:opacity-90">
-                    <span>Skor CV</span>
+                    class="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-bold ring-1 transition hover:opacity-90 sm:gap-1.5 sm:px-3">
+                    <span class="hidden sm:inline">Skor CV</span>
                     <span x-text="atsScore + '%'"></span>
                 </button>
 
                 <div x-show="showAtsPopover" x-cloak @click.outside="showAtsPopover = false"
-                    class="absolute right-0 mt-2 w-72 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
+                    class="fixed left-4 right-4 top-16 z-50 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-72">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                         <div>
                             <div class="text-xs font-bold text-slate-400">Kelengkapan CV</div>
@@ -118,7 +118,7 @@
             </div>
 
             {{-- Undo / Redo --}}
-            <div class="hidden items-center rounded-full bg-slate-100 p-0.5 sm:flex">
+            <div class="hidden shrink-0 items-center rounded-full bg-slate-100 p-0.5 sm:flex">
                 <button type="button" @click="undo()" :disabled="!canUndo" title="Urungkan" class="rounded-full p-1.5 text-slate-600 transition hover:bg-white disabled:opacity-30">
                     <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 015 5v2M3 10l4-4m-4 4l4 4"/></svg>
                 </button>
@@ -128,13 +128,19 @@
             </div>
 
             {{-- Opsi --}}
-            <div x-data="{ open: false }" class="relative">
-                <button type="button" @click="open = !open"
-                    class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
-                    Opsi
+            <div x-data="{ open: false }" class="relative shrink-0">
+                <button type="button" @click="open = !open" aria-label="Opsi CV"
+                    class="inline-flex h-8 w-8 items-center justify-center whitespace-nowrap rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 sm:h-auto sm:w-auto sm:px-3 sm:py-1.5">
+                    <svg class="h-4 w-4 sm:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z"/>
+                    </svg>
+                    <span class="hidden sm:inline">Opsi</span>
                 </button>
                 <div x-show="open" x-cloak @click.outside="open = false"
-                    class="absolute right-0 mt-2 w-52 rounded-2xl border border-slate-200 bg-white p-1.5 text-xs shadow-2xl">
+                    class="absolute right-0 z-50 mt-2 w-52 rounded-2xl border border-slate-200 bg-white p-1.5 text-xs shadow-2xl">
+                    <button type="button" @click="undo(); open = false" :disabled="!canUndo" class="flex w-full rounded-xl px-3 py-2 text-left font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 sm:hidden">Urungkan (Undo)</button>
+                    <button type="button" @click="redo(); open = false" :disabled="!canRedo" class="flex w-full rounded-xl px-3 py-2 text-left font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 sm:hidden">Ulangi (Redo)</button>
+                    <div class="my-1 border-t border-slate-100 sm:hidden"></div>
                     <button type="button" @click="loadSampleData(); open = false" class="flex w-full rounded-xl px-3 py-2 text-left font-semibold text-slate-700 hover:bg-slate-100">Muat Contoh CV</button>
                     <a :href="jsonUrl" @click="open = false" class="flex w-full rounded-xl px-3 py-2 text-left font-semibold text-slate-700 hover:bg-slate-100">Simpan File Cadangan</a>
                     <label class="flex w-full cursor-pointer rounded-xl px-3 py-2 text-left font-semibold text-slate-700 hover:bg-slate-100">
@@ -147,25 +153,49 @@
             </div>
 
             {{-- Share --}}
-            <button type="button" @click="showShareModal = true"
-                class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">
-                <span class="h-2 w-2 rounded-full" :class="isPublic ? 'bg-emerald-500' : 'bg-slate-300'"></span>
+            <button type="button" @click="showShareModal = true" aria-label="Bagikan CV"
+                class="relative inline-flex h-8 w-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3.5 sm:py-1.5">
+                <svg class="h-3.5 w-3.5 sm:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/>
+                </svg>
+                <span class="hidden h-2 w-2 rounded-full sm:inline-block" :class="isPublic ? 'bg-emerald-500' : 'bg-slate-300'"></span>
+                <span x-show="isPublic" class="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-white sm:hidden"></span>
                 <span class="hidden sm:inline">Bagikan</span>
             </button>
 
             @guest
-                <a href="{{ route('register') }}" class="hidden rounded-full bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 lg:inline-flex">
+                <a href="{{ route('register') }}" class="hidden shrink-0 whitespace-nowrap rounded-full bg-blue-50 px-3.5 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 lg:inline-flex">
                     Simpan Akun
                 </a>
             @endguest
 
             {{-- PDF Export --}}
             <button type="button" @click="downloadPdf()" :disabled="isExportingPdf"
-                class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-1.5 text-xs font-bold text-white shadow-md shadow-blue-600/20 transition hover:shadow-lg disabled:opacity-60">
-                <span x-text="isExportingPdf ? 'Membuat PDF...' : 'Unduh PDF'"></span>
+                class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-3 py-1.5 text-xs font-bold text-white shadow-md shadow-blue-600/20 transition hover:shadow-lg disabled:opacity-60 sm:gap-1.5 sm:px-4">
+                <svg class="h-3.5 w-3.5 shrink-0 sm:hidden" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                </svg>
+                <span class="hidden sm:inline" x-text="isExportingPdf ? 'Membuat PDF...' : 'Unduh PDF'"></span>
+                <span class="sm:hidden" x-text="isExportingPdf ? '...' : 'PDF'"></span>
             </button>
         </div>
     </header>
+
+    {{-- Mobile Title & Save Status Bar --}}
+    <div class="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/80 px-3 py-1.5 sm:hidden">
+        <input
+            type="text"
+            x-model="title"
+            @input="markDirty()"
+            placeholder="Judul CV..."
+            class="min-w-0 flex-1 truncate rounded-lg bg-transparent px-1.5 py-0.5 text-xs font-bold text-slate-800 outline-none focus:bg-white focus:ring-2 focus:ring-blue-200"
+        >
+        <span class="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold text-slate-500 ring-1 ring-slate-200/80">
+            <span class="h-1.5 w-1.5 rounded-full"
+                :class="saveStatus === 'saving' ? 'bg-blue-500 animate-pulse' : (saveStatus === 'saved' ? 'bg-emerald-500' : (saveStatus === 'error' ? 'bg-rose-500' : 'bg-amber-500'))"></span>
+            <span x-text="saveStatus === 'saving' ? 'Menyimpan...' : (saveStatus === 'saved' ? 'Tersimpan' : 'Belum disimpan')"></span>
+        </span>
+    </div>
 
     {{-- Mobile Switcher --}}
     <div class="flex items-center gap-1.5 border-b border-slate-200 bg-white p-2 text-xs font-bold lg:hidden">

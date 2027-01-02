@@ -185,12 +185,7 @@
 <section class="hero-aura relative overflow-hidden border-b border-slate-200/70 pt-12 pb-20 sm:pt-16 sm:pb-24">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-3xl text-center">
-            <div class="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/90 px-4 py-1.5 text-xs font-bold text-blue-700 shadow-xs backdrop-blur-xs">
-                <span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
-                Gratis · Tanpa Watermark · Langsung Jadi PDF A4
-            </div>
-
-            <h1 class="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+            <h1 class="text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
                 Buat CV rapi yang bikin HRD <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">langsung tertarik.</span>
             </h1>
 
